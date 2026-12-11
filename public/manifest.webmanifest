@@ -1,0 +1,26 @@
+{
+  "name": "BimboAmico · Dott.ssa Cristina • Guida Mamma",
+  "short_name": "BimboAmico",
+  "description": "Schede sintomi, curva di crescita OMS, calcolo latte e contatto con la pediatra. Tutto sul tuo telefono.",
+  "lang": "it",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./#/sintomi",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF5",
+  "theme_color": "#00B8D4",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Curva di crescita", "url": "./#/crescita", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Calcolo latte", "url": "./#/latte", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Contatta la pediatra", "url": "./#/pediatra", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

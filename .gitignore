@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+PROMPT*.md
+claude-run*.log
+design-reference.jpg
+screenshots/
+.DS_Store

@@ -1,0 +1,61 @@
+import { useCallback, useEffect, useState } from 'react';
+import { isSymptomId, type SymptomId } from '../data/symptoms';
+
+export type Tab = 'sintomi' | 'crescita' | 'latte' | 'pediatra';
+
+export type Route =
+  | { name: 'sintomi' }
+  | { name: 'schede'; ids: SymptomId[]; active: SymptomId }
+  | { name: 'crescita' }
+  | { name: 'latte' }
+  | { name: 'pediatra' };
+
+/** Hash router minimale: #/sintomi, #/schede/febbre,pancia, #/crescita, #/latte, #/pediatra */
+export function parseHash(hash: string): Route {
+  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const [head, arg, arg2] = parts;
+  switch (head) {
+    case 'crescita':
+    case 'latte':
+    case 'pediatra':
+      return { name: head };
+    case 'schede': {
+      const ids = (arg ?? '')
+        .split(',')
+        .map((s) => decodeURIComponent(s))
+        .filter(isSymptomId)
+        .filter((v, i, a) => a.indexOf(v) === i);
+      if (ids.length === 0) return { name: 'sintomi' };
+      const active = arg2 && isSymptomId(arg2) && ids.includes(arg2) ? arg2 : ids[0];
+      return { name: 'schede', ids, active };
+    }
+    default:
+      return { name: 'sintomi' };
+  }
+}
+
+export const sheetsHash = (ids: SymptomId[], active?: SymptomId) =>
+  `#/schede/${ids.join(',')}${active && active !== ids[0] ? `/${active}` : ''}`;
+
+export function useHashRoute() {
+  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
+
+  useEffect(() => {
+    const onChange = () => setRoute(parseHash(window.location.hash));
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, []);
+
+  const navigate = useCallback((hash: string, opts?: { replace?: boolean }) => {
+    if (opts?.replace) {
+      history.replaceState(null, '', hash);
+      setRoute(parseHash(hash));
+    } else if (window.location.hash !== hash) {
+      window.location.hash = hash;
+    }
+  }, []);
+
+  return { route, navigate };
+}
+
+export const tabOf = (r: Route): Tab => (r.name === 'schede' ? 'sintomi' : r.name);
