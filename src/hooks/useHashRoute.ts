@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { isSymptomId, type SymptomId } from '../data/symptoms';
+import { isSymptomId, SCHEDE_NASCOSTE, type SymptomId } from '../data/symptoms';
 import { isGuidaId, type GuidaId } from '../data/guide';
 
 export type Tab = 'sintomi' | 'crescita' | 'latte';
@@ -45,6 +45,19 @@ export const sheetsHash = (ids: SymptomId[], active?: SymptomId) =>
 const OLD_PEDIATRA = /^#\/?pediatra\/?$/;
 const normalizeHash = () => {
   if (OLD_PEDIATRA.test(window.location.hash)) history.replaceState(null, '', '#/sintomi');
+  // Vecchi link a schede nascoste (es. #/schede/bronchiolite, #/scheda/laringite) -> scheda sostitutiva
+  const m = window.location.hash.match(/^#\/?(schede|scheda)\/(.+)$/);
+  if (m) {
+    const [ids, active] = m[2].split('/');
+    const map = (s: string) => {
+      const d = decodeURIComponent(s);
+      return (SCHEDE_NASCOSTE as Record<string, string | undefined>)[d] ?? d;
+    };
+    const newIds = ids.split(',').map(map).filter((v, i, a) => a.indexOf(v) === i).join(',');
+    const newActive = active ? map(active) : undefined;
+    const next = '#/schede/' + newIds + (newActive ? '/' + newActive : '');
+    if (next !== window.location.hash) history.replaceState(null, '', next);
+  }
 };
 
 export function useHashRoute() {

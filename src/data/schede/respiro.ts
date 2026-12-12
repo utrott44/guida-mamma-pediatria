@@ -22,6 +22,8 @@ export const SCHEDE_RESPIRO: SymptomSheet[] = [
       'respira male', 'respiro', 'respira', 'fiato', 'affanno', 'starnuti', 'tosse secca', 'tosse grassa',
       'tosse notturna', 'pertosse', 'polmonite', 'sciroppo', 'mucolitico', 'miele', 'lavaggi nasali', 'fisiologica',
       'rantolo', 'fatica a respirare', 'respira con fatica', 'respiro affannoso',
+      'bronchiolite', 'lattante', 'fischio', 'fischi', 'rientramenti', 'apnea', 'neonato raffreddore',
+      'laringite', 'croup', 'crup', 'tosse abbaiante', 'tosse da cane', 'tosse da foca', 'stridore', 'voce rauca', 'raucedine',
     ],
     cosE: {
       punti: [
@@ -40,7 +42,7 @@ export const SCHEDE_RESPIRO: SymptomSheet[] = [
           lista: [
             'Secca: spesso all’inizio del raffreddore.',
             'Grassa: con catarro.',
-            'Abbaiante, “da cane”, con voce rauca: è tipica della laringite (vedi la scheda Laringite).',
+            'Abbaiante, “da cane”, con voce rauca: è tipica della laringite: vedi i segnali qui sotto.',
             'A colpi in serie seguiti da un “urlo” quando prende aria: può essere pertosse.',
             'Improvvisa durante il pasto o il gioco, con colpi ripetuti e vomito: potrebbe aver inalato qualcosa (vedi la scheda Soffocamento).',
             'Peggiora con la corsa o il gioco: può far pensare all’asma.',
@@ -63,10 +65,12 @@ export const SCHEDE_RESPIRO: SymptomSheet[] = [
       rosso: {
         punti: [
           'Respira molto veloce e con tanta fatica',
-          'La pelle tra le costole o sotto il collo si infossa a ogni respiro',
+          'La pelle tra le costole o sotto il collo si infossa a ogni respiro (rientramenti)',
           'Le narici si allargano a ogni respiro, oppure “geme” respirando',
           'Labbra o viso bluastri',
           'Smette di respirare per più di 10 secondi',
+          'Fa un rumore acuto quando prende aria (stridore) anche quando è tranquillo, a riposo',
+          'Fa fatica a respirare, sbava o non riesce a deglutire',
           'Bimbo piccolo che mangia meno di 3/4 del solito o ha il pannolino asciutto da più di 12 ore',
           'È così stanco che non riesce a piangere, mangiare o stare sveglio',
           'Tosse improvvisa e soffoca dopo aver messo in bocca qualcosa',
@@ -76,6 +80,8 @@ export const SCHEDE_RESPIRO: SymptomSheet[] = [
       arancione: {
         punti: [
           'Ha meno di 6 mesi e tossisce',
+          'Ha meno di 3 mesi e fa fatica a poppare o a respirare',
+          'Tosse “abbaiante” (come un cane o una foca) o voce molto rauca, spesso di notte, anche se da calmo respira bene',
           'Respira veloce con affanno, o senti fischi nel petto',
           'Ha dolore al petto',
           'La tosse peggiora nonostante le cure',
@@ -94,7 +100,7 @@ export const SCHEDE_RESPIRO: SymptomSheet[] = [
       },
     },
     aCasa: {
-      punti: ['Lava spesso il nasino con soluzione fisiologica', 'Offri spesso da bere', 'Niente fumo, nemmeno sui vestiti'],
+      punti: ['Lava spesso il nasino con soluzione fisiologica', 'Offri spesso da bere', 'Niente fumo, nemmeno sui vestiti', 'Tosse abbaiante: tienilo calmo in braccio, piangere peggiora il respiro'],
       approfondisci: [
         {
           titolo: 'Altri consigli',

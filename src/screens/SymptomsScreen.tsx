@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { CATEGORIE, NOTA_FONTI, SYMPTOMS_BY_ID, TRUST_TEXT, searchSymptoms, type CategoriaId, type SymptomId, type Voce } from '../data/symptoms';
 import { GUIDE_BY_ID } from '../data/guide';
@@ -16,12 +16,17 @@ interface Props {
   onClear: () => void;
   onOpen: () => void;
   onGo: (hash: string) => void;
+  cat: CategoriaId;
+  onCat: (c: CategoriaId) => void;
 }
 
-export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo }: Props) {
+export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo, cat, onCat }: Props) {
   const [query, setQuery] = useState('');
-  const [cat, setCat] = useState<CategoriaId>('frequenti');
   const catRef = useRef<HTMLDivElement>(null);
+  // Al ritorno da una scheda, porta in vista la pill della categoria ancora selezionata
+  useEffect(() => {
+    catRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, []);
   const categoria = CATEGORIE.find((c) => c.id === cat) ?? CATEGORIE[0];
   const hits = useMemo(() => searchSymptoms(query), [query]);
   const searching = query.trim().length >= 2;
@@ -138,7 +143,7 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo }: Pr
             aria-controls="cat-panel"
             className={`cat-tab ${cat === c.id ? 'is-active' : ''}`}
             onClick={(e) => {
-              setCat(c.id);
+              onCat(c.id);
               e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
             }}
           >

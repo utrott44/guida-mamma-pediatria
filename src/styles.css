@@ -3243,3 +3243,37 @@ a.hit {
 .ped-cta__btn span[aria-hidden='true'] {
   font-size: 1.5rem;
 }
+
+/* ---------------- Schede SOS: blocco finale rosso 112 / Pronto Soccorso ---------------- */
+.sos-final {
+  margin-top: 18px;
+  padding: 18px 16px;
+  border-radius: var(--r-md);
+  background: #e5383b;
+  box-shadow: 0 5px 0 #b3191c;
+  color: #fff;
+  display: grid;
+  gap: 12px;
+}
+.sos-final h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sos-final p {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.sos-final .btn--red {
+  background: #fff;
+  color: #b3191c;
+  box-shadow: 0 5px 0 #f3c2c2;
+}
+.subito__sub {
+  margin: 0;
+  font-weight: 800;
+  color: var(--ink-2);
+}

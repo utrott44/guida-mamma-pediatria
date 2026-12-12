@@ -90,7 +90,7 @@ const gd = (...ids: GuidaId[]): Voce[] => ids.map((id) => ({ kind: 'guida', id }
 export const CATEGORIE: { id: CategoriaId; label: string; emoji: string; voci: Voce[] }[] = [
   { id: 'frequenti', label: 'Più frequenti', emoji: '⭐', voci: sc(...PIU_FREQUENTI) },
   { id: 'febbre', label: 'Febbre', emoji: '🌡️', voci: [...sc('febbre', 'febbre-lunga', 'convulsione', 'orecchio', 'gola'), ...gd('febbre-casa')] },
-  { id: 'respiro', label: 'Respiro', emoji: '🌬️', voci: [...sc('respiro', 'bronchiolite', 'laringite', 'asma', 'soffocamento'), ...gd('distanziatore')] },
+  { id: 'respiro', label: 'Respiro', emoji: '🌬️', voci: [...sc('respiro', 'asma', 'soffocamento'), ...gd('distanziatore')] },
   { id: 'pancia', label: 'Pancia', emoji: '🧷', voci: [...sc('pancia', 'stipsi', 'pipi'), ...gd('urinocoltura')] },
   { id: 'pelle', label: 'Pelle', emoji: '🧴', voci: sc('pelle', 'macchie', 'allergia') },
   { id: 'traumi', label: 'Traumi & Emergenze', emoji: '🚑', voci: sc('testa', 'soffocamento', 'intossicazione', 'ustioni', 'svenimento', 'convulsione', 'allergia') },
@@ -158,6 +158,10 @@ export interface SymptomSheet {
   segnali: { rosso: Luce; arancione: Luce; verde: Luce };
   aCasa: Blocco;
   richiamare: Blocco;
+  /** Scheda SOS: solo "Cos’è" + "Cosa fare subito" e blocco finale 112 / Pronto Soccorso (niente semaforo, niente card pediatra) */
+  sosOnly?: boolean;
+  /** Testo del blocco finale rosso nelle schede SOS */
+  sosFinale?: string;
   /** Protocolli pediatrici ospedalieri da cui derivano i contenuti */
   fonte?: { protocolli: string[]; nota?: string };
 }
@@ -173,6 +177,9 @@ export const SEMAFORO = {
 export const NOTA_FONTI =
   'Contenuti basati sui protocolli pediatrici dei migliori ospedali italiani, adattati in linguaggio semplice. Non sostituiscono il parere del pediatra.';
 
+/** Schede tolte dalla UI (restano nei dati): i vecchi link vengono reindirizzati alla scheda indicata */
+export const SCHEDE_NASCOSTE: Partial<Record<SymptomId, SymptomId>> = { bronchiolite: 'respiro', laringite: 'respiro' };
+
 /** Ordine: per area (come AREE), poi come definito in ciascun file */
 export const SYMPTOMS: SymptomSheet[] = [
   ...SCHEDE_FEBBRE,
@@ -181,7 +188,7 @@ export const SYMPTOMS: SymptomSheet[] = [
   ...SCHEDE_PELLE,
   ...SCHEDE_TRAUMI,
   ...SCHEDE_ALTRO,
-];
+].filter((s) => !(s.id in SCHEDE_NASCOSTE));
 
 export const SYMPTOMS_BY_ID: Record<SymptomId, SymptomSheet> = Object.fromEntries(
   SYMPTOMS.map((s) => [s.id, s]),

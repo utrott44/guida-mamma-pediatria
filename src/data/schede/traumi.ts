@@ -3,10 +3,10 @@ import type { SymptomSheet } from '../symptoms';
 import { CAV_MILANO, COLORI, FONTI, PRONTA_PER_LA_TELEFONATA, triage } from './comuni';
 
 export const SCHEDE_TRAUMI: SymptomSheet[] = [
-  /* ------------------------------------------------------------ BOTTA IN TESTA (id storico 'testa') */
+  /* ------------------------------------------------------------ TRAUMA CRANICO (id storico 'testa') */
   {
     id: 'testa',
-    title: 'Botta in testa',
+    title: 'Trauma cranico',
     short: 'Cadute e colpi alla testa',
     area: 'traumi',
     ...COLORI.traumi,
@@ -124,6 +124,8 @@ export const SCHEDE_TRAUMI: SymptomSheet[] = [
   {
     id: 'soffocamento',
     title: 'Soffocamento',
+    sosOnly: true,
+    sosFinale: 'In ogni episodio di soffocamento o di inalazione di un corpo estraneo, anche se il bambino ora sembra stare bene, chiama il 112 o fallo valutare in Pronto Soccorso: non aspettare il pediatra.',
     short: 'Ha ingoiato o inalato qualcosa',
     area: 'traumi',
     ...COLORI.traumi,
@@ -138,8 +140,8 @@ export const SCHEDE_TRAUMI: SymptomSheet[] = [
     subito: {
       titolo: 'Se gli va di traverso qualcosa',
       passi: [
-        'Se tossisce, piange o riesce a parlare: lascialo tossire, non mettergli le dita in bocca e non fare manovre. Tienilo nella posizione in cui respira meglio e chiama il 112.',
-        'Se non riesce a tossire, piangere né respirare, o diventa blu: chiama subito il 112 (in vivavoce) e fai le manovre di disostruzione, se le hai imparate.',
+        'Se tossisce, piange o riesce a parlare: lascialo tossire, non mettergli le dita in bocca alla cieca e non fare manovre. Tienilo nella posizione in cui respira meglio e chiama il 112.',
+        'Se non riesce a tossire, piangere né respirare, o diventa blu: chiama subito il 112 (in vivavoce) e fai le manovre di disostruzione, se le hai imparate. Le manovre sono diverse nel lattante sotto 1 anno e nel bambino sopra 1 anno.',
         'Non dargli da mangiare né da bere.',
         'Pila a bottone, più di una calamita (o una calamita e un oggetto di metallo) o un oggetto appuntito ingoiati, anche solo forse: vai subito in Pronto Soccorso o chiama il 112.',
       ],
@@ -269,6 +271,8 @@ export const SCHEDE_TRAUMI: SymptomSheet[] = [
   {
     id: 'intossicazione',
     title: 'Intossicazioni',
+    sosOnly: true,
+    sosFinale: 'In caso di ingestione o sospetta intossicazione è sempre opportuno far valutare il bambino in Pronto Soccorso. Se sta male, chiama il 112.',
     short: 'Farmaci, detersivi, prodotti di casa',
     area: 'traumi',
     ...COLORI.traumi,
@@ -276,18 +280,17 @@ export const SCHEDE_TRAUMI: SymptomSheet[] = [
       'intossicazione', 'intossicato', 'avvelenamento', 'avvelenato', 'veleno', 'ha bevuto', 'ha ingerito', 'ha mangiato',
       'detersivo', 'candeggina', 'varechina', 'anticalcare', 'sgorgatubi', 'capsula lavatrice', 'pastiglia lavastoviglie',
       'medicine', 'farmaci', 'pastiglie', 'ha preso le medicine', 'dose sbagliata', 'doppia dose', 'troppo paracetamolo',
-      'pianta', 'bacche', 'funghi', 'fumi', 'vapori', 'monossido', 'stufa', 'centro antiveleni', 'antiveleni', 'cav',
-      'pila', 'pila a bottone', 'prodotto negli occhi', 'ha ingoiato un detersivo', 'ha ingoiato una medicina',
+      'pianta', 'bacche', 'funghi', 'fumi', 'vapori', 'monossido', 'stufa', 'pila', 'pila a bottone', 'prodotto negli occhi', 'ha ingoiato un detersivo', 'ha ingoiato una medicina',
       'ha bevuto un detersivo',
     ],
-    contatto: CAV_MILANO,
     subito: {
       titolo: 'Cosa fare subito',
       passi: [
         'Mantieni la calma e allontana il prodotto.',
         'Se respira male, è molto assonnato, ha una convulsione o ha bevuto un prodotto corrosivo (es. candeggina, anticalcare, sgorgatubi): chiama subito il 112.',
-        'Negli altri casi chiama subito il Centro Antiveleni e segui le sue istruzioni: se ti dicono di andare in Pronto Soccorso, porta con te la confezione.',
-        'Non farlo vomitare e non dargli da bere.',
+        'In caso di ingestione o sospetta intossicazione vai sempre in Pronto Soccorso o chiama il 112, anche se il bambino sembra stare bene.',
+        'Porta con te la confezione, il flacone o l’etichetta del prodotto o del farmaco.',
+        'Non farlo vomitare e non dargli da bere, latte o rimedi casalinghi.',
         'Pelle o occhi: togli i vestiti sporchi di prodotto e sciacqua solo con tanta acqua.',
       ],
     },
@@ -295,7 +298,7 @@ export const SCHEDE_TRAUMI: SymptomSheet[] = [
       punti: [
         'Succede quando ingoia, respira o tocca una sostanza che può fare male.',
         'Farmaci e detersivi sono le cause più comuni; per un bimbo di 1–3 anni può bastare un sorso.',
-        'Il Centro Antiveleni risponde 24 ore su 24 e ti dice cosa fare.',
+        'Va sempre fatto valutare in Pronto Soccorso, anche se sembra stare bene.',
       ],
       approfondisci: [
         {
@@ -349,11 +352,9 @@ export const SCHEDE_TRAUMI: SymptomSheet[] = [
           'Ha macchie intorno alla bocca o un odore strano, e non sai cosa ha preso',
         ],
         altri: ['Nausea, sudorazione o diarrea dopo un possibile contatto'],
-        azione: 'Chiama subito il Centro Antiveleni',
-        usaContatto: true,
       },
       verde: {
-        punti: ['Il Centro Antiveleni ti ha detto che puoi restare a casa: osservalo come ti hanno spiegato'],
+        punti: [],
         altri: [],
       },
     },
@@ -373,17 +374,13 @@ export const SCHEDE_TRAUMI: SymptomSheet[] = [
             'Non lavare pelle e occhi con prodotti diversi dall’acqua.',
           ],
         },
-        {
-          titolo: 'Altri Centri Antiveleni',
-          lista: ['Milano (Niguarda): 02 6610 1029', 'Pavia: 0382 24444', 'Bergamo: 800 883 300'],
-        },
       ],
     },
     richiamare: {
-      punti: ['Se nelle ore dopo compare un sintomo nuovo: richiama il Centro Antiveleni', 'Per i dubbi su dosi e farmaci di tutti i giorni: la pediatra'],
+      punti: ['Se nelle ore dopo compare un sintomo nuovo: torna in Pronto Soccorso o chiama il 112'],
       approfondisci: [
         {
-          titolo: 'Cosa dire al Centro Antiveleni',
+          titolo: 'Cosa dire in Pronto Soccorso',
           lista: [
             'Età e peso del bambino',
             'Quando e come è successo (bevuto, respirato, toccato)',

@@ -43,7 +43,7 @@ src/
   components/               Header, BottomNav, Mascot (Dottor Orsetto), SymptomArt, icone, UI
   screens/                  Sintomi, Schede, Crescita, Latte, Pediatra
   data/symptoms.ts          modello dati, aree, ricerca con sinonimi
-  data/schede/*.ts          22 schede per area (punti brevi + "Vuoi approfondire?", semaforo, fonti)
+  data/schede/*.ts          schede per area (punti brevi + "Vuoi approfondire?", semaforo, fonti)
   data/who/*.ts             percentili OMS 0–5 anni (P3–P97), maschi e femmine:
                             peso/età, lunghezza-altezza/età, cranio/età, peso/lunghezza, BMI/età
   lib/growth.ts             età dalle date, curve, interpolazione, fascia percentile descrittiva

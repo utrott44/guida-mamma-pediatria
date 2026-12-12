@@ -103,6 +103,8 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
   const rossoTutti = [...rosso.punti, ...rosso.altri];
   const contattoArancione = arancione.usaContatto ? sheet.contatto : undefined;
 
+  if (sheet.sosOnly) return <SosBody sheet={sheet} fonteId={fonteId} />;
+
   return (
     <>
       <header className="sheet-hero" style={{ '--c': sheet.color, '--s': sheet.shadow } as CSSProperties}>
@@ -212,6 +214,88 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
       )}
 
       <PediatraCta />
+    </>
+  );
+}
+
+
+/** Schede SOS (soffocamento, intossicazione): solo "Cos’è", "Cosa fare subito" e blocco finale 112 / Pronto Soccorso */
+function SosBody({ sheet, fonteId }: { sheet: SymptomSheet; fonteId: string }) {
+  return (
+    <>
+      <header className="sheet-hero" style={{ '--c': sheet.color, '--s': sheet.shadow } as CSSProperties}>
+        <span className="tile__dots" aria-hidden="true" />
+        <div>
+          <span className="sheet-hero__kicker">Scheda SOS</span>
+          <h2 id="sheet-title">{sheet.title}</h2>
+          <p>{sheet.short}</p>
+        </div>
+        <SymptomArt id={sheet.id} size={104} className="sheet-hero__art" />
+      </header>
+
+      {sheet.fonte && (
+        <button
+          type="button"
+          className="fonte-badge"
+          onClick={() => document.getElementById(fonteId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+        >
+          <span aria-hidden="true">🏥</span>
+          <span>
+            Fonte: <b>Protocolli pediatrici dei migliori ospedali italiani</b>
+          </span>
+        </button>
+      )}
+
+      <Disclaimer />
+
+      <div className="acc-list">
+        <Accordion title="Cos’è" emoji="💡" defaultOpen accent={sheet.color}>
+          <QuickPoints items={sheet.cosE.punti} />
+          <Approfondisci items={sheet.cosE.approfondisci} />
+        </Accordion>
+      </div>
+
+      {sheet.subito && (
+        <section className="subito" aria-label="Cosa fare subito">
+          <h3 className="subito__head">
+            <span className="subito__icon" aria-hidden="true">
+              🆘
+            </span>
+            Cosa fare subito
+          </h3>
+          {sheet.subito.titolo !== 'Cosa fare subito' && <p className="subito__sub">{sheet.subito.titolo}</p>}
+          <ol>
+            {sheet.subito.passi.map((t, i) => (
+              <li key={i}>{t}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <section className="sos-final" aria-labelledby={fonteId + '-sos'}>
+        <h3 id={fonteId + '-sos'}>
+          <span aria-hidden="true">🚨</span> Chiama il 112 / Vai in Pronto Soccorso
+        </h3>
+        <p>{sheet.sosFinale}</p>
+        <a className="btn btn--red btn--block btn--lg" href="tel:112">
+          <IconPhone /> Chiama 112
+        </a>
+      </section>
+
+      {sheet.fonte && (
+        <section className="fonte" id={fonteId} aria-labelledby={fonteId + '-t'}>
+          <h3 id={fonteId + '-t'}>
+            <span aria-hidden="true">📚</span> Fonti di questa scheda
+          </h3>
+          <p>{NOTA_FONTI}</p>
+          <ul>
+            {sheet.fonte.protocolli.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          {sheet.fonte.nota && <p className="fonte__nota">{sheet.fonte.nota}</p>}
+        </section>
+      )}
     </>
   );
 }
