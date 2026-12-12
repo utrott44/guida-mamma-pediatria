@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { config } from '../config';
 import { TRUST_TEXT } from '../data/symptoms';
 import { Accordion, ScreenTitle } from '../components/ui';
+import { IconArrowLeft } from '../components/icons';
 import { ShareCard } from '../components/ShareCard';
 import { copyText, feedbackMailto, sendFeedback } from '../lib/feedback';
 
@@ -65,9 +66,12 @@ const FAQ: { q: string; emoji: string; a: React.ReactNode }[] = [
 
 const KINDS = ['Nuovo argomento da aggiungere', 'Suggerimento sull’app', 'Segnala un errore'] as const;
 
-export function InfoScreen() {
+export function InfoScreen({ onBack }: { onBack: () => void }) {
   return (
     <div className="screen">
+      <button type="button" className="back" onClick={onBack}>
+        <IconArrowLeft size={20} /> Torna all’app
+      </button>
       <ScreenTitle kicker="FAQ & Consigli" color="#2EC4B6" title={`Domande su ${config.appName}`} subtitle="Risposte rapide e uno spazio per aiutarci a migliorare." />
       <div className="acc-list">
         {FAQ.map((f, i) => (

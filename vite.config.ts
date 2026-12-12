@@ -8,7 +8,7 @@ function brandHtml(): Plugin {
   const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
   const base = (process.env.VERCEL && vercelHost ? `https://${vercelHost}/` : config.siteUrl).replace(/\/$/, '');
   const values: Record<string, string> = {
-    CFG_TITLE: `${config.appName} · ${brandTitle}`,
+    CFG_TITLE: brandTitle,
     CFG_APP_NAME: config.appName,
     CFG_BRAND: brandTitle,
     CFG_DESCRIPTION: config.shareDescription,

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { CATEGORIE, NOTA_FONTI, SYMPTOMS_BY_ID, TRUST_TEXT, searchSymptoms, type CategoriaId, type SymptomId, type Voce } from '../data/symptoms';
 import { GUIDE_BY_ID } from '../data/guide';
 import { ShareCard } from '../components/ShareCard';
+import { PediatraCta } from '../components/PediatraCta';
 import { SymptomArt } from '../components/SymptomArt';
 import { Disclaimer } from '../components/ui';
 import { IconArrowRight, IconCheck, IconClose, IconNavLatte, IconSearch } from '../components/icons';
@@ -197,6 +198,8 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo }: Pr
           </span>
         </button>
       </div>
+
+      <PediatraCta />
 
       <ShareCard />
 

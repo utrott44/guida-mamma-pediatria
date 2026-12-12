@@ -117,7 +117,7 @@ export function PediatraScreen({ onInfo }: { onInfo: () => void }) {
           </span>
           <IconPhone />
         </a>
-        <button type="button" className="useful__row useful__row--teal useful__row--btn" onClick={openPediatraModal}>
+        <button type="button" className="useful__row useful__row--teal useful__row--btn" onClick={() => openPediatraModal('chiama')}>
           <span className="useful__num useful__num--sm">Studio</span>
           <span className="useful__txt">
             <strong>{config.doctorName}</strong>

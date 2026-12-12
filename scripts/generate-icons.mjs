@@ -46,9 +46,9 @@ function ogSvg() {
   <g clip-path="url(#c)"><g transform="translate(95 128) scale(3.25)">${MASCOT_MARKUP}</g></g>
   <rect x="560" y="92" width="250" height="56" rx="28" fill="#FFB703"/>
   <text x="685" y="130" text-anchor="middle" font-family="Nunito, 'Arial Rounded MT Bold', Arial, sans-serif" font-size="30" font-weight="900" fill="#1D2345">${esc(config.appName)}</text>
-  <text x="560" y="232" font-family="Nunito, 'Arial Rounded MT Bold', Arial, sans-serif" font-size="68" font-weight="900" fill="#1D2345">${esc(config.doctorName)}</text>
+  <text x="560" y="232" font-family="Nunito, 'Arial Rounded MT Bold', Arial, sans-serif" font-size="68" font-weight="900" fill="#1D2345">${esc(config.appName)}</text>
   <text x="560" y="310" font-family="Nunito, 'Arial Rounded MT Bold', Arial, sans-serif" font-size="58" font-weight="800" fill="#0089A0">${esc(config.tagline)}</text>
-  <text x="560" y="380" font-family="Nunito, Arial, sans-serif" font-size="30" font-weight="700" fill="#4A5275">Sintomi · Crescita OMS · Latte · Pediatra</text>
+  <text x="560" y="380" font-family="Nunito, Arial, sans-serif" font-size="30" font-weight="700" fill="#4A5275">Sintomi · Crescita OMS · Latte</text>
   <text x="560" y="430" font-family="Nunito, Arial, sans-serif" font-size="26" font-weight="600" fill="#6B7392">Tutto sul tuo telefono, senza registrazione</text>
   ${tileRow}
 </svg>`;

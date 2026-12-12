@@ -2112,7 +2112,7 @@ p {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   position: relative;
 }
 .steps::before {
@@ -3205,4 +3205,41 @@ a.hit {
   color: #17867b;
   font-size: 0.92rem;
   font-weight: 700;
+}
+
+/* ---------------- Card "Hai ancora dubbi?" (Chiama / Scrivi al pediatra) ---------------- */
+.ped-cta {
+  margin: 22px 0 6px;
+  padding: 18px 16px;
+  border-radius: var(--r-lg);
+  background: #fff;
+  border: 2px solid var(--line);
+  box-shadow: 0 5px 0 var(--line);
+  text-align: center;
+}
+.ped-cta h3 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+.ped-cta p {
+  margin: 0 0 14px;
+  color: var(--ink-3);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.ped-cta__btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ped-cta__btn {
+  flex-direction: column;
+  gap: 4px;
+  min-height: 72px;
+  padding: 10px 8px;
+  font-size: 0.95rem;
+  line-height: 1.15;
+}
+.ped-cta__btn span[aria-hidden='true'] {
+  font-size: 1.5rem;
 }

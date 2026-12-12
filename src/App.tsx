@@ -5,7 +5,6 @@ import { SymptomsScreen } from './screens/SymptomsScreen';
 import { SheetsScreen } from './screens/SheetsScreen';
 import { GrowthScreen } from './screens/GrowthScreen';
 import { MilkScreen } from './screens/MilkScreen';
-import { PediatraScreen } from './screens/PediatraScreen';
 import { InfoScreen } from './screens/InfoScreen';
 import { GuideScreen } from './screens/GuideScreen';
 import { PediatraModal } from './components/PediatraModal';
@@ -58,8 +57,7 @@ export default function App() {
         )}
         {route.name === 'crescita' && <GrowthScreen />}
         {route.name === 'latte' && <MilkScreen />}
-        {route.name === 'pediatra' && <PediatraScreen onInfo={() => navigate('#/info')} />}
-        {route.name === 'info' && <InfoScreen />}
+        {route.name === 'info' && <InfoScreen onBack={() => goTab('sintomi')} />}
         {route.name === 'guida' && <GuideScreen id={route.id} onBack={() => goTab('sintomi')} />}
       </main>
       <footer className="app-foot">

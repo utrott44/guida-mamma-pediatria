@@ -21,6 +21,6 @@
   "shortcuts": [
     { "name": "Curva di crescita", "url": "./#/crescita", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Calcolo latte", "url": "./#/latte", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Pediatra e FAQ", "url": "./#/pediatra", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "FAQ e consigli", "url": "./#/info", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

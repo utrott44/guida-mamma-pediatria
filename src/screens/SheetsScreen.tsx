@@ -14,6 +14,7 @@ import { Accordion, Disclaimer, StaticSection } from '../components/ui';
 import { IconArrowLeft, IconChevronDown, IconPhone, IconWhatsApp } from '../components/icons';
 import { appLink, waShare } from '../lib/links';
 import { CallPediatraButton } from '../components/PediatraModal';
+import { PediatraCta } from '../components/PediatraCta';
 import { sheetsHash } from '../hooks/useHashRoute';
 
 interface Props {
@@ -94,7 +95,7 @@ export function SheetsScreen({ ids, active, onNavigate, onBack }: Props) {
 function SheetBody({ sheet }: { sheet: SymptomSheet }) {
   const fonteId = useId();
   const shareText =
-    `📋 ${sheet.title} — scheda informativa di ${config.appName} (${config.doctorName}).\n` +
+    `📋 ${sheet.title} — scheda informativa di ${config.appName}.\n` +
     `Informazioni generali, non sostituiscono la visita.\n${appLink(`/schede/${sheet.id}`)}`;
 
   const { rosso, arancione, verde } = sheet.segnali;
@@ -187,7 +188,6 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
                 <IconPhone /> {contattoArancione.label} {contattoArancione.numero}
               </a>
             )}
-            <CallPediatraButton className="btn btn--coral btn--block" />
             <a className="btn btn--wa btn--block" href={waShare(shareText)} target="_blank" rel="noopener noreferrer">
               <IconWhatsApp /> Condividi su WhatsApp
             </a>
@@ -210,6 +210,8 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
           {sheet.fonte.nota && <p className="fonte__nota">{sheet.fonte.nota}</p>}
         </section>
       )}
+
+      <PediatraCta />
     </>
   );
 }

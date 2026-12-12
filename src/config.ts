@@ -1,8 +1,7 @@
 /**
  * ⚙️ CONFIGURAZIONE UNICA DI BIMBIO
  * ------------------------------------------------------------
- * Modifica SOLO questo file per personalizzare nome della pediatra,
- * numeri di telefono/WhatsApp e testi di brand.
+ * Modifica SOLO questo file per personalizzare testi di brand.
  * I valori vengono usati sia dall'app sia dai meta tag di index.html
  * (titolo, descrizione, anteprima WhatsApp/OpenGraph) in fase di build.
  */
@@ -62,7 +61,7 @@ export const config = {
   themeColor: '#00B8D4',
 } as const;
 
-/** Titolo completo di brand, es. "Dott.ssa Cristina • Guida pediatrica per genitori" */
-export const brandTitle = `${config.doctorName} • ${config.tagline}`;
+/** Titolo completo di brand, es. "Bimbio · Guida pediatrica per genitori" */
+export const brandTitle = `${config.appName} · ${config.tagline}`;
 
 export type AppConfig = typeof config;

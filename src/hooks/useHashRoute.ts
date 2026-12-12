@@ -2,25 +2,23 @@ import { useCallback, useEffect, useState } from 'react';
 import { isSymptomId, type SymptomId } from '../data/symptoms';
 import { isGuidaId, type GuidaId } from '../data/guide';
 
-export type Tab = 'sintomi' | 'crescita' | 'latte' | 'pediatra';
+export type Tab = 'sintomi' | 'crescita' | 'latte';
 
 export type Route =
   | { name: 'sintomi' }
   | { name: 'schede'; ids: SymptomId[]; active: SymptomId }
   | { name: 'crescita' }
   | { name: 'latte' }
-  | { name: 'pediatra' }
   | { name: 'info' }
   | { name: 'guida'; id: GuidaId };
 
-/** Hash router minimale: #/sintomi, #/schede/febbre,pancia, #/crescita, #/latte, #/pediatra */
+/** Hash router minimale: #/sintomi, #/schede/febbre,pancia, #/crescita, #/latte, #/info, #/guida/... (il vecchio #/pediatra porta a #/sintomi) */
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const [head, arg, arg2] = parts;
   switch (head) {
     case 'crescita':
     case 'latte':
-    case 'pediatra':
     case 'info':
       return { name: head };
     case 'guida':
@@ -43,11 +41,23 @@ export function parseHash(hash: string): Route {
 export const sheetsHash = (ids: SymptomId[], active?: SymptomId) =>
   `#/schede/${ids.join(',')}${active && active !== ids[0] ? `/${active}` : ''}`;
 
+/** Vecchi link #/pediatra (tab rimossa): reindirizza alla home sintomi */
+const OLD_PEDIATRA = /^#\/?pediatra\/?$/;
+const normalizeHash = () => {
+  if (OLD_PEDIATRA.test(window.location.hash)) history.replaceState(null, '', '#/sintomi');
+};
+
 export function useHashRoute() {
-  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
+  const [route, setRoute] = useState<Route>(() => {
+    normalizeHash();
+    return parseHash(window.location.hash);
+  });
 
   useEffect(() => {
-    const onChange = () => setRoute(parseHash(window.location.hash));
+    const onChange = () => {
+      normalizeHash();
+      setRoute(parseHash(window.location.hash));
+    };
     window.addEventListener('hashchange', onChange);
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
@@ -64,5 +74,5 @@ export function useHashRoute() {
   return { route, navigate };
 }
 
-export const tabOf = (r: Route): Tab =>
-  r.name === 'schede' || r.name === 'guida' ? 'sintomi' : r.name === 'info' ? 'pediatra' : r.name;
+export const tabOf = (r: Route): Tab | null =>
+  r.name === 'info' ? null : r.name === 'schede' || r.name === 'guida' ? 'sintomi' : r.name;

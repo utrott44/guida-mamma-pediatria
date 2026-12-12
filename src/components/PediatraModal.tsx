@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { INTEREST_KEY, OPEN_PEDIATRA_EVENT, openPediatraModal, sendPediatraInterest } from '../lib/feedback';
+import { INTEREST_KEY, OPEN_PEDIATRA_EVENT, openPediatraModal, sendPediatraInterest, type PediatraAzione } from '../lib/feedback';
 import { IconPhone } from './icons';
 
 /** Pulsante "Chiama il pediatra": NON apre tel: ma il modale di interesse (painted door) */
 export function CallPediatraButton({ className, children }: { className: string; children?: ReactNode }) {
   return (
-    <button type="button" className={className} onClick={openPediatraModal}>
+    <button type="button" className={className} onClick={() => openPediatraModal('chiama')}>
       {children ?? (
         <>
           <IconPhone /> Chiama la pediatra
@@ -29,10 +29,13 @@ export function PediatraModal() {
   const [voted, setVoted] = useState(readVoted);
   const [thanks, setThanks] = useState(false);
   const [note, setNote] = useState('');
+  const [azione, setAzione] = useState<PediatraAzione>('chiama');
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onOpen = () => {
+    const onOpen = (e: Event) => {
+      const d = (e as CustomEvent<PediatraAzione>).detail;
+      setAzione(d === 'scrivi' ? 'scrivi' : 'chiama');
       setVoted(readVoted());
       setThanks(false);
       setOpen(true);
@@ -65,7 +68,7 @@ export function PediatraModal() {
     }
     setVoted(true);
     setThanks(true);
-    void sendPediatraInterest(note); // errori silenziosi
+    void sendPediatraInterest(note, azione); // errori silenziosi
   };
 
   return createPortal(
@@ -84,7 +87,9 @@ export function PediatraModal() {
           </>
         ) : (
           <>
-            <h3 id="pm-title">Vuoi collegare il tuo pediatra su Bimbio?</h3>
+            <h3 id="pm-title">
+              Vuoi collegare il tuo pediatra su Bimbio?
+            </h3>
             <p>
               Stiamo attivando il collegamento diretto con gli studi pediatrici. Se ti piacerebbe avere questa funzione,
               faccelo sapere con un tap: ci aiuterà a portarla dal tuo pediatra!

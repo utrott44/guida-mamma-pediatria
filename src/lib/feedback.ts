@@ -19,10 +19,13 @@ async function postJson(body: Record<string, string>): Promise<boolean> {
   }
 }
 
-export const sendPediatraInterest = (note: string) =>
+export type PediatraAzione = 'chiama' | 'scrivi';
+
+export const sendPediatraInterest = (note: string, azione: PediatraAzione = 'chiama') =>
   postJson({
-    _subject: '[Bimbio] Interesse funzione Chiama il pediatra',
-    tipo: 'pediatra_call_interest',
+    _subject: `[Bimbio] Interesse funzione ${azione === 'scrivi' ? 'Scrivi' : 'Chiama'} al pediatra`,
+    tipo: azione === 'scrivi' ? 'pediatra_write_interest' : 'pediatra_call_interest',
+    azione,
     dettaglio: note.trim() || '(nessuna nota)',
     _captcha: 'false',
     _template: 'table',
@@ -88,4 +91,5 @@ export async function shareApp(): Promise<void> {
 /* ---- Interesse "Chiama il pediatra" ---- */
 export const INTEREST_KEY = 'bimbio.pediatra-interesse.v1';
 export const OPEN_PEDIATRA_EVENT = 'bimbio:pediatra-interesse';
-export const openPediatraModal = () => window.dispatchEvent(new Event(OPEN_PEDIATRA_EVENT));
+export const openPediatraModal = (azione: PediatraAzione = 'chiama') =>
+  window.dispatchEvent(new CustomEvent<PediatraAzione>(OPEN_PEDIATRA_EVENT, { detail: azione }));
