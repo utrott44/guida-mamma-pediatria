@@ -14,6 +14,8 @@ import { IconArrowLeft, IconChevronDown, IconPhone, IconWhatsApp } from '../comp
 import { appLink, waShare } from '../lib/links';
 import { CallPediatraButton } from '../components/PediatraModal';
 import { PediatraCta } from '../components/PediatraCta';
+import { MediaGallery } from '../components/MediaGallery';
+import { MEDIA_SCHEDE } from '../data/media';
 
 interface Props {
   id: SymptomId;
@@ -108,6 +110,9 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
             ]}
           />
         </StaticSection>
+
+        {/* Media educativi (video/foto), solo nelle schede che li prevedono */}
+        {MEDIA_SCHEDE[sheet.id] && <MediaGallery sezione={MEDIA_SCHEDE[sheet.id]!} accent={sheet.color} />}
 
         <Accordion title="Cosa puoi fare a casa" emoji="🏡" defaultOpen accent={sheet.color}>
           <QuickPoints items={sheet.aCasa.punti} check />

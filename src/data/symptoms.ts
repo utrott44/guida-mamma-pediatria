@@ -67,7 +67,7 @@ export interface Area {
 export const AREE: Area[] = [
   { id: 'febbre', titolo: 'Febbre e infezioni', emoji: '🌡️' },
   { id: 'respiro', titolo: 'Respiro', emoji: '🌬️' },
-  { id: 'pancia', titolo: 'Pancia e pipì', emoji: '🧷' },
+  { id: 'pancia', titolo: 'Pancia e pipì', emoji: '🤢' },
   { id: 'pelle', titolo: 'Pelle e allergie', emoji: '🧴' },
   { id: 'traumi', titolo: 'Traumi e incidenti', emoji: '🩹' },
   { id: 'altro', titolo: 'Altro', emoji: '💬' },
@@ -91,7 +91,7 @@ export const CATEGORIE: { id: CategoriaId; label: string; emoji: string; voci: V
   { id: 'frequenti', label: 'Più frequenti', emoji: '⭐', voci: sc(...PIU_FREQUENTI) },
   { id: 'febbre', label: 'Febbre', emoji: '🌡️', voci: [...sc('febbre', 'febbre-lunga', 'convulsione', 'orecchio', 'gola'), ...gd('febbre-casa')] },
   { id: 'respiro', label: 'Respiro', emoji: '🌬️', voci: [...sc('respiro', 'asma', 'soffocamento'), ...gd('distanziatore')] },
-  { id: 'pancia', label: 'Pancia', emoji: '🧷', voci: [...sc('pancia', 'stipsi', 'pipi'), ...gd('urinocoltura')] },
+  { id: 'pancia', label: 'Pancia', emoji: '🤢', voci: [...sc('pancia', 'stipsi', 'pipi'), ...gd('urinocoltura')] },
   { id: 'pelle', label: 'Pelle', emoji: '🧴', voci: sc('pelle', 'macchie', 'allergia') },
   { id: 'traumi', label: 'Traumi & Emergenze', emoji: '🚑', voci: sc('testa', 'soffocamento', 'intossicazione', 'ustioni', 'svenimento', 'convulsione', 'allergia') },
   {
