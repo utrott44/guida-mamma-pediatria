@@ -25,17 +25,8 @@ export interface FotoLocale {
   fonteUrl: string;
 }
 
-export interface ClipLocale {
-  tipo: 'clip';
-  file: string;
-  poster: string;
-  titolo: string;
-  descrizione: string;
-  attribuzione: string;
-  fonteUrl: string;
-}
 
-export type MediaItem = VideoYouTube | FotoLocale | ClipLocale;
+export type MediaItem = VideoYouTube | FotoLocale;
 
 export interface SezioneMedia {
   titolo: string;
@@ -55,23 +46,7 @@ const VIDEO_RIENTRAMENTI_HT: VideoYouTube = {
   durata: '0:30',
 };
 
-const VIDEO_RIENTRAMENTI_STANFORD: VideoYouTube = {
-  tipo: 'youtube',
-  id: 'K_GJ2oGguyc',
-  titolo: 'Rientramenti al giugulo, intercostali e sottocostali',
-  fonte: 'Stanford Medicine',
-  descrizione: 'Mostra i diversi punti in cui il torace rientra quando il bimbo fa fatica a respirare.',
-  durata: '5:14',
-};
 
-const VIDEO_PINNE_NASALI: VideoYouTube = {
-  tipo: 'youtube',
-  id: 'RGkrCj0kgrw',
-  titolo: 'Alitamento delle pinne nasali e dondolio del capo',
-  fonte: 'Stanford Medicine',
-  descrizione: 'Guarda le narici che si allargano ad ogni respiro e il movimento della testa.',
-  durata: '4:23',
-};
 
 const VIDEO_TEST_BICCHIERE: VideoYouTube = {
   tipo: 'youtube',
@@ -83,21 +58,7 @@ const VIDEO_TEST_BICCHIERE: VideoYouTube = {
   start: 73,
 };
 
-const FOTO_PETECCHIE_MACCHIE: FotoLocale = {
-  tipo: 'foto',
-  file: 'petecchie-gamba.jpg',
-  titolo: 'Petecchie (non sbiancano alla pressione)',
-  descrizione: 'Piccoli puntini rosso-violacei sotto la pelle che restano visibili anche premendo con un bicchiere.',
-  attribuzione: 'Foto: James Heilman, MD · CC BY-SA 4.0',
-  fonteUrl: commons('Petechia_lower_leg.jpg'),
-};
 
-const FOTO_PETECCHIE_PELLE: FotoLocale = {
-  ...FOTO_PETECCHIE_MACCHIE,
-  titolo: 'Petecchie (segnale d’allarme)',
-  descrizione:
-    'Puntini rosso-violacei che NON sbiancano premendo con un bicchiere: richiedono valutazione urgente in Pronto Soccorso.',
-};
 
 const FOTO_ORTICARIA: FotoLocale = {
   tipo: 'foto',
@@ -108,32 +69,25 @@ const FOTO_ORTICARIA: FotoLocale = {
   fonteUrl: commons('Urticaria_child.jpg'),
 };
 
-const FOTO_ROSEOLA: FotoLocale = {
-  tipo: 'foto',
-  file: 'roseola-bambina.jpg',
-  titolo: 'Esantema virale (es. sesta malattia)',
-  descrizione: 'Piccole macchie rosate diffuse, spesso comparse dopo qualche giorno di febbre; sbiancano alla pressione.',
-  attribuzione: 'Foto: Pubblico dominio (Wikimedia Commons)',
-  fonteUrl: commons('Roseola_on_a_21-month-old_girl.jpg'),
-};
 
-const CLIP_POMFI: ClipLocale = {
-  tipo: 'clip',
-  file: 'pomfi-sbiancamento.mp4',
-  poster: 'pomfi-sbiancamento.jpg',
-  titolo: 'Confronto: pomfi che sbiancano alla pressione',
-  descrizione: 'A differenza delle petecchie, le macchie da orticaria schiariscono quando si preme.',
-  attribuzione: 'Video: Doc James · CC BY-SA 4.0',
-  fonteUrl: commons('BlanchingHives.webm'),
+
+const FOTO_MANI_BOCCA_PIEDI: FotoLocale = {
+  tipo: 'foto',
+  file: 'mani-bocca-piedi-bambino.jpg',
+  titolo: 'Mani, bocca, piedi',
+  descrizione:
+    'Piccole vescicole o puntini su mani, piedi e attorno/dentro la bocca (spesso con febbricola e fastidio a mangiare). Esempio educativo: la valutazione spetta sempre al pediatra.',
+  attribuzione: 'Foto: Ngufra · CC BY-SA 3.0',
+  fonteUrl: commons('Hand_foot_and_mouth_disease_on_child_feet.jpg'),
 };
 
 const NOTA_RESPIRO =
-  'Video clinici brevi in inglese: guarda il movimento del torace e delle narici (si capisce anche senza audio). Esempi educativi: se noti questi segni, chiama il 112 o vai in Pronto Soccorso.';
+  'Video clinico breve in inglese: guarda il movimento del torace (si capisce anche senza audio). Esempio educativo: se noti questi segni, chiama il 112 o vai in Pronto Soccorso.';
 
 const SEZIONE_RESPIRO: SezioneMedia = {
   titolo: 'Come riconoscere i segnali di fatica respiratoria',
   nota: NOTA_RESPIRO,
-  items: [VIDEO_RIENTRAMENTI_HT, VIDEO_RIENTRAMENTI_STANFORD, VIDEO_PINNE_NASALI],
+  items: [VIDEO_RIENTRAMENTI_HT],
 };
 
 const LINK_MENINGITIS_NOW = {
@@ -147,17 +101,17 @@ export const MEDIA_SCHEDE: Partial<Record<SymptomId, SezioneMedia>> = {
   macchie: {
     titolo: 'Esempi visivi e test del bicchiere',
     nota: 'Esempi educativi, non sostituiscono la visita: se le macchie non sbiancano premendo un bicchiere trasparente, vai subito in Pronto Soccorso o chiama il 112.',
-    items: [FOTO_PETECCHIE_MACCHIE, CLIP_POMFI, VIDEO_TEST_BICCHIERE],
+    items: [VIDEO_TEST_BICCHIERE],
     link: LINK_MENINGITIS_NOW,
   },
   pelle: {
     titolo: 'Esempi visivi sulla pelle',
     nota: 'Esempi educativi, non sostituiscono la visita: le eruzioni cutanee possono sembrare simili tra loro e vanno sempre valutate dal pediatra (o in Pronto Soccorso se non sbiancano al test del bicchiere).',
-    items: [FOTO_ORTICARIA, FOTO_ROSEOLA, FOTO_PETECCHIE_PELLE, VIDEO_TEST_BICCHIERE],
+    items: [FOTO_ORTICARIA, FOTO_MANI_BOCCA_PIEDI],
   },
   allergia: {
     titolo: 'Esempi visivi: orticaria e pomfi',
     nota: 'Esempi educativi, non sostituiscono la visita: se insieme ai pomfi compaiono gonfiore di labbra, lingua o viso, difficoltà a respirare o il bimbo è molto abbattuto, chiama il 112.',
-    items: [FOTO_ORTICARIA, CLIP_POMFI],
+    items: [FOTO_ORTICARIA],
   },
 };

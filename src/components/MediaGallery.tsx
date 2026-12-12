@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ClipLocale, FotoLocale, SezioneMedia, VideoYouTube } from '../data/media';
+import type { FotoLocale, SezioneMedia, VideoYouTube } from '../data/media';
 import { Accordion } from './ui';
 
 /** Es. "3 video" oppure "3 foto, 1 video" */
@@ -26,10 +26,8 @@ export function MediaGallery({ sezione, accent }: { sezione: SezioneMedia; accen
           {sezione.items.map((it) =>
             it.tipo === 'youtube' ? (
               <VideoCard key={it.id} item={it} />
-            ) : it.tipo === 'foto' ? (
-              <FotoCard key={it.file + it.titolo} item={it} />
             ) : (
-              <ClipCard key={it.file} item={it} />
+              <FotoCard key={it.file + it.titolo} item={it} />
             ),
           )}
         </div>
@@ -114,30 +112,3 @@ function FotoCard({ item }: { item: FotoLocale }) {
   );
 }
 
-function ClipCard({ item }: { item: ClipLocale }) {
-  return (
-    <figure className="media-card">
-      <div className="media-img media-img--clip">
-        <video
-          src={mediaUrl(item.file)}
-          poster={mediaUrl(item.poster)}
-          playsInline
-          muted
-          loop
-          controls
-          preload="metadata"
-          aria-label={item.titolo}
-        />
-      </div>
-      <figcaption className="media-cap">
-        <strong>{item.titolo}</strong>
-        <span className="media-desc">{item.descrizione}</span>
-        <span className="media-attr">
-          <a href={item.fonteUrl} target="_blank" rel="noopener noreferrer">
-            {item.attribuzione}
-          </a>
-        </span>
-      </figcaption>
-    </figure>
-  );
-}
