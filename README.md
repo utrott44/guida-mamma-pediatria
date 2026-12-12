@@ -42,7 +42,8 @@ src/
   App.tsx, main.tsx         hash router (#/sintomi, #/schede/…, #/crescita, #/latte, #/pediatra)
   components/               Header, BottomNav, Mascot (Dottor Orsetto), SymptomArt, icone, UI
   screens/                  Sintomi, Schede, Crescita, Latte, Pediatra
-  data/symptoms.ts          schede: punti brevi + "Vuoi approfondire?", sinonimi per la ricerca
+  data/symptoms.ts          modello dati, aree, ricerca con sinonimi
+  data/schede/*.ts          22 schede per area (punti brevi + "Vuoi approfondire?", semaforo, fonti Buzzi)
   data/who/*.ts             percentili OMS 0–5 anni (P3–P97), maschi e femmine:
                             peso/età, lunghezza-altezza/età, cranio/età, peso/lunghezza, BMI/età
   lib/growth.ts             età dalle date, curve, interpolazione, fascia percentile descrittiva
@@ -55,9 +56,13 @@ scripts/build-who-data.mjs  rigenera src/data/who/ dai parametri LMS ufficiali W
 
 ## Note importanti
 
-- **Testi delle schede in BOZZA**: originali, da validare clinicamente prima di qualsiasi uso reale.
+- **Testi delle schede basati sui protocolli Buzzi**: contenuti adattati in linguaggio semplice dai protocolli del
+  Pronto Soccorso Pediatrico dell’Ospedale dei Bambini V. Buzzi – Milano e dai moduli informativi per i genitori
+  (IDI_BUZ_PSP_xx). Ancora **da validare clinicamente** da un pediatra prima di qualsiasi uso reale
+  (dettagli e conflitti risolti nel report di integrazione).
 - **MDR**: nessun triage né incrocio dei sintomi. Se selezioni più sintomi si aprono semplicemente più schede statiche,
-  e il semaforo è solo descrittivo e uguale per tutte.
+  e il semaforo è solo descrittivo (stesse tre luci per tutte; poche schede indicano un numero diverso, es. Centro Antiveleni).
+  I segnali rossi sono sempre tutti visibili, mai dentro sezioni espandibili.
 - **Curve OMS 0–5 anni**: i percentili sono calcolati con P = M·(1+L·S·z)^(1/L) dai parametri LMS ufficiali
   del pacchetto WHO "anthro" (https://github.com/WorldHealthOrganization/anthro, `data-raw/growthstandards`).
   Valori mensili (età in giorni = mesi × 30,4375); peso/lunghezza 45–110 cm ogni 0,5 cm; BMI 24–60 mesi.

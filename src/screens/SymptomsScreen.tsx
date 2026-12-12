@@ -1,11 +1,13 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { SYMPTOMS, SYMPTOMS_BY_ID, searchSymptoms, type SymptomId } from '../data/symptoms';
+import { CATEGORIE, NOTA_BUZZI, SYMPTOMS_BY_ID, TRUST_TEXT, searchSymptoms, type CategoriaId, type SymptomId, type Voce } from '../data/symptoms';
+import { GUIDE_BY_ID } from '../data/guide';
+import { ShareCard } from '../components/ShareCard';
 import { SymptomArt } from '../components/SymptomArt';
 import { Disclaimer } from '../components/ui';
 import { IconArrowRight, IconCheck, IconClose, IconNavLatte, IconSearch } from '../components/icons';
 
-const EXAMPLES = ['scotta', 'tosse', 'puntini', 'vomito', 'mal d’orecchio', 'coliche'];
+const EXAMPLES = ['scotta', 'tosse', 'puntini', 'vomito', 'botta in testa', 'distanziatore'];
 
 interface Props {
   selected: SymptomId[];
@@ -17,17 +19,19 @@ interface Props {
 
 export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo }: Props) {
   const [query, setQuery] = useState('');
+  const [cat, setCat] = useState<CategoriaId>('frequenti');
+  const catRef = useRef<HTMLDivElement>(null);
+  const categoria = CATEGORIE.find((c) => c.id === cat) ?? CATEGORIE[0];
   const hits = useMemo(() => searchSymptoms(query), [query]);
   const searching = query.trim().length >= 2;
-  const hitIds = new Set(hits.map((h) => h.id));
-
+  
   return (
     <div className={`screen ${selected.length ? 'has-bar' : ''}`}>
       <div className="hero-hello">
         <h2>
-          Ciao mamma! <span aria-hidden="true">👋</span>
+          Ciao! <span aria-hidden="true">👋</span>
         </h2>
-        <p>Cosa succede al tuo bimbo? Tocca uno o più riquadri per leggere le schede.</p>
+        <p>Cosa succede al tuo bimbo? Cerca con parole tue, o scegli una categoria e tocca uno o più riquadri per leggere le schede.</p>
       </div>
 
       {/* Ricerca */}
@@ -66,25 +70,45 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo }: Pr
         )}
         {searching && hits.length === 0 && (
           <p className="no-hits">
-            Nessuna scheda trovata per “{query}”. Prova con un’altra parola, oppure scegli dai riquadri qui sotto.
+            Nessuna scheda trovata per “{query}”. Prova con un’altra parola, oppure scegli dall’elenco qui sotto.
           </p>
         )}
         {searching && hits.length > 0 && (
           <ul className="hits">
             {hits.map((h) => {
-              const s = SYMPTOMS_BY_ID[h.id];
-              const isSel = selected.includes(h.id);
+              if (h.kind === 'guida') {
+                const g = GUIDE_BY_ID[h.id as keyof typeof GUIDE_BY_ID];
+                return (
+                  <li key={`g-${h.id}`}>
+                    <a className="hit" href={`#/guida/${g.id}`} style={{ '--c': g.color, '--t': g.tint } as CSSProperties}>
+                      <span className="hit__art" aria-hidden="true">
+                        <span className="emoji-art">{g.emoji}</span>
+                      </span>
+                      <span className="hit__text">
+                        <strong>{g.title}</strong>
+                        <small>Guida pratica · per “{h.matched}”</small>
+                      </span>
+                      <span className="hit__check" aria-hidden="true">
+                        <IconArrowRight size={18} />
+                      </span>
+                    </a>
+                  </li>
+                );
+              }
+              const sid = h.id as SymptomId;
+              const s = SYMPTOMS_BY_ID[sid];
+              const isSel = selected.includes(sid);
               return (
-                <li key={h.id}>
+                <li key={sid}>
                   <button
                     type="button"
                     className={`hit ${isSel ? 'is-selected' : ''}`}
                     style={{ '--c': s.color, '--t': s.tint } as CSSProperties}
                     aria-pressed={isSel}
-                    onClick={() => onToggle(h.id)}
+                    onClick={() => onToggle(sid)}
                   >
                     <span className="hit__art">
-                      <SymptomArt id={h.id} size={40} />
+                      <SymptomArt id={sid} size={40} />
                     </span>
                     <span className="hit__text">
                       <strong>{s.title}</strong>
@@ -101,35 +125,48 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo }: Pr
         )}
       </div>
 
-      {/* Griglia sintomi */}
+      {/* Categorie scorrevoli: la ricerca le ignora (cerca ovunque) */}
+      <div className="cat-tabs" role="tablist" aria-label="Categorie di schede" ref={catRef}>
+        {CATEGORIE.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            role="tab"
+            id={`cat-${c.id}`}
+            aria-selected={cat === c.id}
+            aria-controls="cat-panel"
+            className={`cat-tab ${cat === c.id ? 'is-active' : ''}`}
+            onClick={(e) => {
+              setCat(c.id);
+              e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+            }}
+          >
+            <span aria-hidden="true">{c.emoji}</span> {c.label}
+          </button>
+        ))}
+      </div>
+
       <h3 className="section-label" id="grid-label">
-        Scegli uno o più sintomi
+        {categoria.label}
       </h3>
-      <ul className="tiles" aria-labelledby="grid-label">
-        {SYMPTOMS.map((s, i) => {
-          const isSel = selected.includes(s.id);
-          const dim = searching && hits.length > 0 && !hitIds.has(s.id) && !isSel;
-          return (
-            <li key={s.id} style={{ '--i': i } as CSSProperties}>
-              <button
-                type="button"
-                className={`tile ${isSel ? 'is-selected' : ''} ${dim ? 'is-dim' : ''}`}
-                style={{ '--c': s.color, '--s': s.shadow } as CSSProperties}
-                aria-pressed={isSel}
-                aria-label={`${s.title}: ${s.short}${isSel ? ' (selezionato)' : ''}`}
-                onClick={() => onToggle(s.id)}
-              >
-                <span className="tile__dots" aria-hidden="true" />
-                <span className="tile__check" aria-hidden="true">
-                  <IconCheck size={16} />
-                </span>
-                <SymptomArt id={s.id} className="tile__art" size={78} />
-                <span className="tile__label">{s.title}</span>
-              </button>
-            </li>
-          );
-        })}
+      <ul className="tiles" id="cat-panel" role="tabpanel" aria-labelledby={`cat-${cat}`}>
+        {categoria.voci.map((v, i) => (
+          <li key={`${v.kind}-${v.id}`} style={{ '--i': i } as CSSProperties}>
+            <VoceTile v={v} selected={selected} onToggle={onToggle} featured={v.kind === 'scheda' && v.id === 'pancia'} />
+          </li>
+        ))}
       </ul>
+
+      <p className="buzzi-note" role="note">
+        <span className="buzzi-note__icon" aria-hidden="true">
+          🏥
+        </span>
+        <span>
+          <strong>Fonti.</strong> {TRUST_TEXT}
+          <br />
+          {NOTA_BUZZI}
+        </span>
+      </p>
 
       <Disclaimer />
 
@@ -161,6 +198,8 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo }: Pr
         </button>
       </div>
 
+      <ShareCard />
+
       {createPortal(
       <div className={`select-bar ${selected.length ? 'is-visible' : ''}`} aria-hidden={!selected.length}>
         <button type="button" className="select-bar__clear" onClick={onClear} tabIndex={selected.length ? 0 : -1} aria-label="Deseleziona tutti i sintomi">
@@ -173,6 +212,40 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo }: Pr
         document.body,
       )}
     </div>
+  );
+}
+
+function VoceTile({ v, selected, onToggle, featured }: { v: Voce; selected: SymptomId[]; onToggle: (id: SymptomId) => void; featured?: boolean }) {
+  if (v.kind === 'guida') {
+    const g = GUIDE_BY_ID[v.id];
+    return (
+      <a className="tile tile--guide" href={`#/guida/${g.id}`} style={{ '--c': g.color, '--s': g.shadow } as CSSProperties} aria-label={`Guida: ${g.title}. ${g.short}`}>
+        <span className="tile__dots" aria-hidden="true" />
+        <span className="tile__emoji" aria-hidden="true">
+          {g.emoji}
+        </span>
+        <span className="tile__label">{g.title}</span>
+      </a>
+    );
+  }
+  const s = SYMPTOMS_BY_ID[v.id];
+  const isSel = selected.includes(s.id);
+  return (
+    <button
+      type="button"
+      className={`tile ${isSel ? 'is-selected' : ''} ${featured ? 'tile--featured' : ''}`}
+      style={{ '--c': s.color, '--s': s.shadow } as CSSProperties}
+      aria-pressed={isSel}
+      aria-label={`${s.title}: ${s.short}${isSel ? ' (selezionato)' : ''}`}
+      onClick={() => onToggle(s.id)}
+    >
+      <span className="tile__dots" aria-hidden="true" />
+      <span className="tile__check" aria-hidden="true">
+        <IconCheck size={16} />
+      </span>
+      <SymptomArt id={s.id} className="tile__art" size={78} />
+      <span className="tile__label">{s.title}</span>
+    </button>
   );
 }
 

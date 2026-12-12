@@ -1,7 +1,7 @@
 {
-  "name": "BimboAmico · Dott.ssa Cristina • Guida Mamma",
-  "short_name": "BimboAmico",
-  "description": "Schede sintomi, curva di crescita OMS, calcolo latte e contatto con la pediatra. Tutto sul tuo telefono.",
+  "name": "Bimbio · Guida pediatrica per genitori",
+  "short_name": "Bimbio",
+  "description": "Guida pediatrica per genitori: schede sintomi (protocolli Buzzi), curve OMS e calcolo latte. Tutto sul tuo telefono.",
   "lang": "it",
   "dir": "ltr",
   "id": "./",
@@ -21,6 +21,6 @@
   "shortcuts": [
     { "name": "Curva di crescita", "url": "./#/crescita", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Calcolo latte", "url": "./#/latte", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Contatta la pediatra", "url": "./#/pediatra", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Pediatra e FAQ", "url": "./#/pediatra", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

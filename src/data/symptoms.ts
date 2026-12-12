@@ -1,15 +1,110 @@
 /**
- * Schede informative STATICHE sui sintomi più comuni (0–3 anni).
- * ⚠️ Testi originali in BOZZA, da validare clinicamente prima dell'uso reale.
+ * Schede informative STATICHE sui disturbi più comuni del bambino (focus 0–3 anni).
  *
- * Linguaggio: pensato per mamme, senza termini medici. Ogni blocco ha
+ * Contenuti basati sui protocolli del Pronto Soccorso Pediatrico dell'Ospedale dei
+ * Bambini V. Buzzi – Milano (ASST Fatebenefratelli Sacco) e sui moduli informativi
+ * per i genitori (IDI_BUZ_PSP_xx), riscritti in linguaggio semplice. Dove l'app e i
+ * protocolli erano in conflitto prevalgono i protocolli Buzzi (vedi integration-report).
+ * ⚠️ Testi comunque DA VALIDARE clinicamente da un pediatra prima dell'uso reale.
+ *
+ * Linguaggio: pensato per i genitori, senza medichese (i termini tecnici sono spiegati tra
+ * parentesi). Ogni blocco ha
  *  - `punti`: 2–4 frasi cortissime, leggibili in 5 secondi (prima vista);
- *  - `approfondisci`: dettagli extra, cause comuni, consigli aggiuntivi (chiuso di default).
+ *  - `approfondisci`: dettagli extra (chiuso di default).
+ * Eccezione: i segnali ROSSI sono tutti in `punti` e sono SEMPRE visibili (mai collassati).
  *
- * Nota regolatoria: le schede sono indipendenti tra loro. Nessun algoritmo
- * incrocia i sintomi né produce raccomandazioni personalizzate; nessuna dose di farmaci.
+ * Nota regolatoria (perimetro MDR): le schede sono statiche e indipendenti tra loro.
+ * Nessun algoritmo incrocia i sintomi né produce esiti personalizzati; il semaforo è
+ * descrittivo; nessuna dose di farmaci.
  */
-export type SymptomId = 'febbre' | 'testa' | 'respiro' | 'pancia' | 'pelle' | 'pianto';
+import { SCHEDE_FEBBRE } from './schede/febbre';
+import { SCHEDE_RESPIRO } from './schede/respiro';
+import { SCHEDE_PANCIA } from './schede/pancia';
+import { SCHEDE_PELLE } from './schede/pelle';
+import { SCHEDE_TRAUMI } from './schede/traumi';
+import { SCHEDE_ALTRO } from './schede/altro';
+import { GUIDE, type GuidaId } from './guide';
+
+export type SymptomId =
+  // Febbre e infezioni
+  | 'febbre'
+  | 'febbre-lunga'
+  | 'convulsione'
+  | 'orecchio'
+  | 'gola'
+  // Respiro
+  | 'respiro'
+  | 'bronchiolite'
+  | 'laringite'
+  | 'asma'
+  // Pancia e pipì
+  | 'pancia'
+  | 'stipsi'
+  | 'pipi'
+  // Pelle e allergie
+  | 'pelle'
+  | 'macchie'
+  | 'allergia'
+  // Traumi e incidenti
+  | 'testa'
+  | 'soffocamento'
+  | 'intossicazione'
+  | 'ustioni'
+  // Altro
+  | 'pianto'
+  | 'svenimento'
+  | 'favismo';
+
+export type AreaId = 'febbre' | 'respiro' | 'pancia' | 'pelle' | 'traumi' | 'altro';
+
+export interface Area {
+  id: AreaId;
+  titolo: string;
+  emoji: string;
+}
+
+/** Raggruppamento della lista completa in home (solo navigazione, nessuna valutazione) */
+export const AREE: Area[] = [
+  { id: 'febbre', titolo: 'Febbre e infezioni', emoji: '🌡️' },
+  { id: 'respiro', titolo: 'Respiro', emoji: '🌬️' },
+  { id: 'pancia', titolo: 'Pancia e pipì', emoji: '🧷' },
+  { id: 'pelle', titolo: 'Pelle e allergie', emoji: '🧴' },
+  { id: 'traumi', titolo: 'Traumi e incidenti', emoji: '🩹' },
+  { id: 'altro', titolo: 'Altro', emoji: '💬' },
+];
+
+/** Le 6 schede in evidenza ("Più frequenti"): Vomito e diarrea subito dopo la febbre */
+export const PIU_FREQUENTI: SymptomId[] = ['febbre', 'pancia', 'respiro', 'testa', 'pelle', 'pianto'];
+
+/* ------------------------------------------------------------------ */
+/* Categorie (tab scorrevoli). Una scheda può stare in più categorie.  */
+/* ------------------------------------------------------------------ */
+export type CategoriaId = 'frequenti' | 'febbre' | 'respiro' | 'pancia' | 'pelle' | 'traumi' | 'guide';
+
+/** Voce di una categoria: scheda sintomo oppure guida pratica */
+export type Voce = { kind: 'scheda'; id: SymptomId } | { kind: 'guida'; id: GuidaId };
+
+const sc = (...ids: SymptomId[]): Voce[] => ids.map((id) => ({ kind: 'scheda', id }));
+const gd = (...ids: GuidaId[]): Voce[] => ids.map((id) => ({ kind: 'guida', id }));
+
+export const CATEGORIE: { id: CategoriaId; label: string; emoji: string; voci: Voce[] }[] = [
+  { id: 'frequenti', label: 'Più frequenti', emoji: '⭐', voci: sc(...PIU_FREQUENTI) },
+  { id: 'febbre', label: 'Febbre', emoji: '🌡️', voci: [...sc('febbre', 'febbre-lunga', 'convulsione', 'orecchio', 'gola'), ...gd('febbre-casa')] },
+  { id: 'respiro', label: 'Respiro', emoji: '🌬️', voci: [...sc('respiro', 'bronchiolite', 'laringite', 'asma', 'soffocamento'), ...gd('distanziatore')] },
+  { id: 'pancia', label: 'Pancia', emoji: '🧷', voci: [...sc('pancia', 'stipsi', 'pipi'), ...gd('urinocoltura')] },
+  { id: 'pelle', label: 'Pelle', emoji: '🧴', voci: sc('pelle', 'macchie', 'allergia') },
+  { id: 'traumi', label: 'Traumi & Emergenze', emoji: '🚑', voci: sc('testa', 'soffocamento', 'intossicazione', 'ustioni', 'svenimento', 'convulsione', 'allergia') },
+  {
+    id: 'guide',
+    label: 'Guide pratiche',
+    emoji: '📘',
+    voci: [...gd('distanziatore', 'urinocoltura', 'febbre-casa'), ...sc('soffocamento', 'intossicazione', 'stipsi', 'favismo'), ...gd('alcol-sostanze')],
+  },
+];
+
+/** Trust / fonti (testo richiesto dal proprietario) */
+export const TRUST_TEXT =
+  'Informazioni basate sui principali e più aggiornati studi medici e sui protocolli pediatrici dei migliori ospedali italiani (tra cui il Pronto Soccorso Pediatrico dell’Ospedale dei Bambini V. Buzzi di Milano), controllate da un team di pediatri. Guida educativa per genitori: non sostituisce il parere del pediatra né il 112.';
 
 export interface Approfondimento {
   titolo: string;
@@ -25,10 +120,22 @@ export interface Blocco {
 }
 
 export interface Luce {
-  /** 2–4 segnali principali, in parole semplici */
+  /** Segnali principali, in parole semplici (per il ROSSO: tutti i segnali, anche più di 4) */
   punti: string[];
-  /** Altri segnali dello stesso colore (nell'approfondimento) */
+  /** Altri segnali dello stesso colore. Per il ROSSO resta vuoto (e comunque viene mostrato sempre) */
   altri: string[];
+  /** Azione diversa da quella standard del semaforo (es. Centro Antiveleni) */
+  azione?: string;
+  /** Se true, il pulsante del blocco chiama il `contatto` della scheda invece della pediatra */
+  usaContatto?: boolean;
+}
+
+export interface Contatto {
+  label: string;
+  /** Numero leggibile */
+  numero: string;
+  /** Numero per il link tel: */
+  tel: string;
 }
 
 export interface SymptomSheet {
@@ -36,561 +143,51 @@ export interface SymptomSheet {
   title: string;
   /** Sottotitolo breve per chip e hero */
   short: string;
+  area: AreaId;
   color: string;
   shadow: string;
   /** Tinta chiara per sfondi */
   tint: string;
   /** Parole "da mamma" e sinonimi per la ricerca */
   keywords: string[];
+  /** Primi passi in emergenza: sempre visibili in cima alla scheda, mai collassati */
+  subito?: { titolo: string; passi: string[] };
+  /** Numero utile specifico della scheda (es. Centro Antiveleni) */
+  contatto?: Contatto;
   cosE: Blocco;
   segnali: { rosso: Luce; arancione: Luce; verde: Luce };
   aCasa: Blocco;
   richiamare: Blocco;
+  /** Protocolli del PS Pediatrico Buzzi da cui derivano i contenuti */
+  fonte?: { protocolli: string[]; nota?: string };
 }
 
-/** Semaforo descrittivo: identico per tutte le schede */
+/** Semaforo descrittivo: identico per tutte le schede (salvo `azione` specifica) */
 export const SEMAFORO = {
   rosso: { label: 'Rosso', action: 'Chiama il 112 o vai al Pronto Soccorso subito' },
   arancione: { label: 'Arancione', action: 'Chiama la pediatra oggi' },
   verde: { label: 'Verde', action: 'Di solito puoi stare a casa e osservare' },
 } as const;
 
-/** Cosa tenere a portata di mano quando chiami: uguale per tutte le schede */
-const PRONTA_PER_LA_TELEFONATA: Approfondimento = {
-  titolo: 'Cosa tenere pronto quando chiami',
-  lista: [
-    'Da quanto tempo va avanti',
-    'Quanto beve e quanti pannolini bagna',
-    'La temperatura, se l’hai misurata, e l’ora',
-    'Eventuali medicine già date, con l’orario',
-    'Una foto o un breve video, se può aiutare',
-  ],
-};
+/** Testo di riferimento ai protocolli Buzzi mostrato in app */
+export const NOTA_BUZZI =
+  'Contenuti basati sui protocolli del Pronto Soccorso Pediatrico dell’Ospedale dei Bambini V. Buzzi – Milano, adattati in linguaggio semplice. Non sostituiscono il parere del pediatra.';
 
+/** Ordine: per area (come AREE), poi come definito in ciascun file */
 export const SYMPTOMS: SymptomSheet[] = [
-  /* ------------------------------------------------------------ FEBBRE */
-  {
-    id: 'febbre',
-    title: 'Febbre',
-    short: 'Scotta, è caldo, ha i brividi',
-    color: '#00B8D4',
-    shadow: '#0093AA',
-    tint: '#E3F8FB',
-    keywords: [
-      'febbre', 'febbre alta', 'febbricola', 'scotta', 'caldo', 'bollente', 'temperatura',
-      'termometro', 'brividi', 'sudato', 'fronte calda', 'gradi', '38', '39', '40',
-    ],
-    cosE: {
-      punti: [
-        'È il corpo che si difende, di solito da un virus.',
-        'Si parla di febbre da 38 °C in su.',
-        'Conta più come sta il bimbo del numero sul termometro.',
-      ],
-      approfondisci: [
-        {
-          titolo: 'Perché viene',
-          testo:
-            'Quando il corpo combatte un’infezione alza un po’ la temperatura: è un modo naturale per difendersi. Nella maggior parte dei casi si tratta di virus comuni, che passano da soli in pochi giorni.',
-        },
-        {
-          titolo: 'Cause comuni',
-          lista: ['Raffreddore e influenza', 'Mal di gola o d’orecchio', 'Virus della pancia', 'A volte dopo un vaccino, per 1–2 giorni'],
-        },
-        {
-          titolo: 'Un segnale che rassicura',
-          testo:
-            'Se quando la febbre scende il bimbo torna a giocare, sorride e beve, di solito è un buon segno.',
-        },
-      ],
-    },
-    segnali: {
-      rosso: {
-        punti: [
-          'Ha meno di 3 mesi e 38 °C o più',
-          'Fa fatica a respirare',
-          'È molto debole o non si sveglia bene',
-          'Ha scosse o si irrigidisce',
-          'Puntini rosso-viola che non spariscono sotto un bicchiere',
-          'Labbra o viso bluastri',
-          'Collo rigido o pianto lamentoso che non passa',
-        ],
-        altri: [],
-      },
-      arancione: {
-        punti: ['Ha tra 3 e 6 mesi e ha la febbre', 'La febbre dura da più di 2–3 giorni', 'Beve poco o fa poca pipì'],
-        altri: [
-          'Vomita più volte o ha tanta diarrea',
-          'Sembra stare male anche quando la febbre scende',
-          'Hai un dubbio che non passa: chiamare va sempre bene',
-        ],
-      },
-      verde: {
-        punti: ['Quando la febbre scende gioca e sorride', 'Beve e bagna i pannolini come sempre'],
-        altri: ['Si calma in braccio e riposa tranquillo'],
-      },
-    },
-    aCasa: {
-      punti: ['Offri spesso da bere', 'Vestilo leggero, senza coprirlo troppo', 'Lascialo riposare'],
-      approfondisci: [
-        {
-          titolo: 'Altri consigli',
-          lista: [
-            'Latte materno, latte in formula o acqua, se già la beve: poco e spesso.',
-            'Tieni la stanza aerata e non troppo calda.',
-            'È normale che mangi meno: non forzarlo.',
-            'Misura la febbre sempre nello stesso modo e annota ora e valore.',
-          ],
-        },
-        {
-          titolo: 'Medicine',
-          testo: 'Dai medicine per la febbre solo come ti ha spiegato la pediatra. Se hai dubbi, chiamala prima.',
-        },
-        {
-          titolo: 'Cosa evitare',
-          lista: ['Spugnature con acqua fredda o alcol', 'Coperte pesanti per “farla sudare”'],
-        },
-      ],
-    },
-    richiamare: {
-      punti: ['Se dopo 2–3 giorni non migliora', 'Se compare qualcosa di nuovo', 'Se ti senti insicura'],
-      approfondisci: [
-        {
-          titolo: 'Altre situazioni',
-          lista: [
-            'La febbre torna dopo qualche giorno di benessere',
-            'Compaiono mal d’orecchio, tosse forte, macchie o vomito',
-          ],
-        },
-        PRONTA_PER_LA_TELEFONATA,
-      ],
-    },
-  },
-
-  /* ------------------------------------------------------------ TESTA & ORECCHIE */
-  {
-    id: 'testa',
-    title: 'Testa & Orecchie',
-    short: 'Botte in testa, mal d’orecchio',
-    color: '#FF6B6B',
-    shadow: '#D94F4F',
-    tint: '#FFECEC',
-    keywords: [
-      'testa', 'botta', 'botta in testa', 'ha battuto', 'sbattuto', 'caduto', 'caduta', 'cade', 'bernoccolo',
-      'trauma', 'orecchio', 'orecchie', 'mal d orecchio', 'mal di orecchio', 'otite', 'si tocca l orecchio',
-      'tira l orecchio', 'mal di testa', 'fontanella',
-    ],
-    cosE: {
-      punti: [
-        'Le botte in testa sono comunissime quando i bimbi si muovono.',
-        'Quasi sempre lasciano solo un bernoccolo e un po’ di spavento.',
-        'Il mal d’orecchio arriva spesso insieme al raffreddore.',
-      ],
-      approfondisci: [
-        {
-          titolo: 'Botte in testa',
-          testo:
-            'Succede quando iniziano a rotolare, gattonare e camminare. Se piange subito e poi torna a giocare come prima, di solito va tutto bene. Nelle ore dopo osservalo con calma.',
-        },
-        {
-          titolo: 'Mal d’orecchio: come te ne accorgi',
-          lista: [
-            'Si tocca o si tira l’orecchio',
-            'È più nervoso e dorme male',
-            'Piange di più quando è sdraiato',
-            'A volte ha anche la febbre',
-          ],
-        },
-      ],
-    },
-    segnali: {
-      rosso: {
-        punti: [
-          'Dopo la botta è svenuto, anche per poco',
-          'Vomita più volte dopo la botta',
-          'È molto assonnato o confuso',
-          'Ha scosse o non muove bene braccia o gambe',
-          'Sangue o liquido chiaro da naso o orecchio dopo la botta',
-          'La parte morbida in cima alla testa è gonfia e tesa',
-        ],
-        altri: [],
-      },
-      arancione: {
-        punti: ['Ha meno di 1 anno e ha preso una botta in testa', 'Il bernoccolo è grande o cresce', 'Esce liquido dall’orecchio'],
-        altri: ['Dopo la botta è più nervoso o mangia meno', 'Mal d’orecchio con febbre o che non si calma'],
-      },
-      verde: {
-        punti: ['Ha pianto subito e poi è tornato a giocare', 'Piccolo bernoccolo che non cresce'],
-        altri: ['Lieve fastidio all’orecchio durante il raffreddore, ma è vivace'],
-      },
-    },
-    aCasa: {
-      punti: ['Sul bernoccolo: freddo avvolto in un panno', 'Osservalo bene per 24 ore', 'Per l’orecchio: testa un po’ sollevata'],
-      approfondisci: [
-        {
-          titolo: 'Dopo una botta',
-          lista: [
-            'Tieni il freddo solo per pochi minuti, mai ghiaccio diretto sulla pelle.',
-            'Guarda come mangia, gioca e dorme.',
-            'Se si addormenta, controlla ogni tanto che respiri tranquillo e che, se lo tocchi, reagisca come sempre.',
-          ],
-        },
-        {
-          titolo: 'Per il mal d’orecchio',
-          lista: [
-            'Lava spesso il nasino con soluzione fisiologica.',
-            'Non mettere bastoncini nell’orecchio.',
-            'Non usare gocce senza averne parlato con la pediatra.',
-          ],
-        },
-      ],
-    },
-    richiamare: {
-      punti: ['Se il mal d’orecchio dura più di 1–2 giorni', 'Se nei giorni dopo la botta lo vedi “diverso”'],
-      approfondisci: [
-        { titolo: 'Altre situazioni', lista: ['Compare la febbre', 'Esce liquido dall’orecchio', 'Non riesce a dormire per il dolore'] },
-        PRONTA_PER_LA_TELEFONATA,
-      ],
-    },
-  },
-
-  /* ------------------------------------------------------------ RESPIRO & TOSSE */
-  {
-    id: 'respiro',
-    title: 'Respiro & Tosse',
-    short: 'Tosse, catarro, naso chiuso',
-    color: '#FFB703',
-    shadow: '#D99A00',
-    tint: '#FFF5DA',
-    keywords: [
-      'tosse', 'tossisce', 'catarro', 'muco', 'moccio', 'raffreddore', 'raffreddato', 'naso chiuso',
-      'naso che cola', 'respira male', 'respiro', 'respira', 'fiato', 'affanno', 'fischio', 'sibilo',
-      'tosse abbaiante', 'starnuti', 'bronchiolite', 'soffoca', 'rantolo', 'gola',
-    ],
-    cosE: {
-      punti: [
-        'La tosse aiuta a buttare fuori il catarro.',
-        'Spesso accompagna il raffreddore.',
-        'Può durare anche 2–3 settimane.',
-      ],
-      approfondisci: [
-        {
-          titolo: 'Perché il naso chiuso dà tanto fastidio',
-          testo:
-            'I bimbi piccoli respirano soprattutto dal naso: quando è chiuso fanno fatica a mangiare e a dormire. Per questo lavare il nasino aiuta molto.',
-        },
-        {
-          titolo: 'Cause comuni',
-          lista: ['Raffreddore', 'Virus di stagione', 'Aria secca o fumo in casa'],
-        },
-      ],
-    },
-    segnali: {
-      rosso: {
-        punti: [
-          'Respira veloce e con tanta fatica',
-          'Labbra o viso bluastri',
-          'Si ferma col respiro',
-          'Tossisce e soffoca dopo aver messo in bocca qualcosa',
-          'La pelle tra le costole o sotto il collo si infossa a ogni respiro',
-          'È così stanco che non riesce a piangere, mangiare o stare sveglio',
-        ],
-        altri: [],
-      },
-      arancione: {
-        punti: ['Ha meno di 3 mesi e tossisce', 'Fischia quando respira', 'Fa fatica a finire la poppata'],
-        altri: ['Tosse con febbre da più di 2–3 giorni', 'Tosse “da cane che abbaia” o voce rauca, soprattutto di notte'],
-      },
-      verde: {
-        punti: ['Tossisce, ma respira tranquillo e mangia', 'Naso che cola, ma è sereno e vivace'],
-        altri: ['Tossisce di più la notte, ma di giorno gioca'],
-      },
-    },
-    aCasa: {
-      punti: ['Lava spesso il nasino', 'Offri da bere poco e spesso', 'Niente fumo in casa né in auto'],
-      approfondisci: [
-        {
-          titolo: 'Altri consigli',
-          lista: [
-            'Lava il naso soprattutto prima della poppata e della nanna.',
-            'Tieni la stanza aerata e non troppo calda.',
-            'Per la nanna: sempre a pancia in su, nel suo lettino.',
-          ],
-        },
-        {
-          titolo: 'Sciroppi e rimedi',
-          testo: 'Non dare sciroppi o rimedi per la tosse senza averne parlato con la pediatra.',
-        },
-      ],
-    },
-    richiamare: {
-      punti: ['Se la tosse peggiora invece di migliorare', 'Se dura più di 3 settimane'],
-      approfondisci: [
-        { titolo: 'Altre situazioni', lista: ['Compare febbre alta', 'Rifiuta di mangiare', 'Ti sembra che respiri “strano”'] },
-        PRONTA_PER_LA_TELEFONATA,
-      ],
-    },
-  },
-
-  /* ------------------------------------------------------------ PANCIA */
-  {
-    id: 'pancia',
-    title: 'Pancia',
-    short: 'Vomito, rigurgito, diarrea',
-    color: '#9B72CF',
-    shadow: '#7B53AF',
-    tint: '#F1EAFA',
-    keywords: [
-      'pancia', 'pancino', 'vomito', 'vomita', 'rigurgito', 'rigurgita', 'rigurgiti', 'diarrea', 'scariche',
-      'cacca', 'feci', 'stitichezza', 'stitico', 'non fa la cacca', 'mal di pancia', 'nausea', 'aria nella pancia',
-      'pancia gonfia', 'disidratato', 'gastroenterite', 'reflusso',
-    ],
-    cosE: {
-      punti: [
-        'Piccoli rigurgiti dopo la poppata sono normali.',
-        'Vomito e diarrea di solito sono un virus che passa.',
-        'La cosa importante è che beva abbastanza.',
-      ],
-      approfondisci: [
-        {
-          titolo: 'Rigurgito o vomito?',
-          testo:
-            'Il rigurgito è un po’ di latte che torna su senza sforzo, spesso dopo la poppata. Il vomito è più abbondante e con sforzo. Il rigurgito di solito diminuisce crescendo.',
-        },
-        {
-          titolo: 'Perché bisogna bere',
-          testo:
-            'Con vomito e diarrea il corpo perde acqua. Un bimbo che beve e fa pipì regolarmente, di solito, sta affrontando bene il virus.',
-        },
-        {
-          titolo: 'Cause comuni',
-          lista: ['Virus della pancia (spesso girano all’asilo)', 'Troppo latte in una volta', 'Cambi di alimentazione'],
-        },
-      ],
-    },
-    segnali: {
-      rosso: {
-        punti: [
-          'Vomito verde o con sangue',
-          'Pancia gonfia, dura e che fa molto male',
-          'È molto debole o non si sveglia bene',
-          'Niente pipì da molte ore e bocca secca',
-          'Occhi infossati o pianto senza lacrime',
-          'Tanto sangue nella cacca',
-        ],
-        altri: [],
-      },
-      arancione: {
-        punti: ['Ha meno di 6 mesi e vomita o ha diarrea', 'Vomita tutto quello che beve', 'Bagna meno pannolini'],
-        altri: [
-          'Diarrea molto frequente o da più di qualche giorno',
-          'Un po’ di sangue nella cacca, o cacca molto chiara, quasi bianca',
-          'Rigurgiti abbondanti con pianto durante la poppata o crescita lenta',
-        ],
-      },
-      verde: {
-        punti: ['Piccoli rigurgiti, ma è sereno e cresce', 'Qualche scarica morbida, ma beve e gioca'],
-        altri: ['Ha vomitato una volta sola e poi sta bene'],
-      },
-    },
-    aCasa: {
-      punti: ['Dai da bere poco e spesso', 'Continua ad allattare', 'Lava bene le mani dopo ogni cambio'],
-      approfondisci: [
-        {
-          titolo: 'Altri consigli',
-          lista: [
-            'Un sorso o un cucchiaino ogni pochi minuti, con pazienza.',
-            'Se allatti, poppate più brevi e più frequenti.',
-            'Dopo la poppata tienilo in braccio dritto per qualche minuto.',
-          ],
-        },
-        {
-          titolo: 'Bustine per reidratare',
-          testo: 'Esistono soluzioni da bere che aiutano a recuperare i liquidi: chiedi alla pediatra se e come usarle.',
-        },
-      ],
-    },
-    richiamare: {
-      punti: ['Se non migliora in 1–2 giorni', 'Se fa meno pipì o è molto stanco'],
-      approfondisci: [
-        { titolo: 'Altre situazioni', lista: ['Il rigurgito sembra fargli male', 'Ti sembra che cresca poco', 'Ha la bocca asciutta'] },
-        PRONTA_PER_LA_TELEFONATA,
-      ],
-    },
-  },
-
-  /* ------------------------------------------------------------ PELLE & MACCHIE */
-  {
-    id: 'pelle',
-    title: 'Pelle & Macchie',
-    short: 'Puntini, macchie, arrossamenti',
-    color: '#B388EB',
-    shadow: '#9068C9',
-    tint: '#F5EEFD',
-    keywords: [
-      'pelle', 'macchie', 'macchia', 'macchioline', 'puntini', 'puntini rossi', 'bolle', 'bollicine', 'brufoli',
-      'eruzione', 'esantema', 'rossore', 'arrossato', 'arrossamento', 'prurito', 'si gratta', 'gratta', 'sfogo',
-      'dermatite', 'pannolino', 'crosta lattea', 'orticaria', 'pelle secca', 'giallo', 'ittero', 'puntura',
-      'morso', 'gonfiore',
-    ],
-    cosE: {
-      punti: [
-        'La pelle dei bimbi è delicata e si arrossa facilmente.',
-        'Tante macchie e puntini sono innocui.',
-        'Alcuni virus fanno comparire macchie, spesso con febbre.',
-      ],
-      approfondisci: [
-        {
-          titolo: 'Cause comuni',
-          lista: [
-            'Sudore e caldo (puntini nelle pieghe)',
-            'Pannolino che sfrega',
-            'Saliva intorno alla bocca',
-            'Pelle secca',
-            'Virus tipici dei bambini',
-            'Punture di insetto',
-          ],
-        },
-        {
-          titolo: 'Il trucco del bicchiere',
-          testo:
-            'Premi un bicchiere trasparente sulle macchie: se si vedono ancora attraverso il vetro e non sbiadiscono, chiama subito il 112.',
-        },
-      ],
-    },
-    segnali: {
-      rosso: {
-        punti: [
-          'Puntini rosso-viola che non spariscono sotto un bicchiere',
-          'Labbra, viso o lingua si gonfiano all’improvviso',
-          'Macchie e fa fatica a respirare',
-          'Pelle molto pallida, grigia o “a chiazze” e bimbo poco reattivo',
-          'Grandi bolle o pelle che si stacca',
-        ],
-        altri: [],
-      },
-      arancione: {
-        punti: ['Macchie insieme alla febbre', 'Zona rossa, calda e gonfia che si allarga', 'Pelle o occhi giallini'],
-        altri: [
-          'Prurito così forte che non lo fa dormire',
-          'Arrossamento da pannolino che non migliora in 2–3 giorni',
-        ],
-      },
-      verde: {
-        punti: ['Puntini da caldo nelle pieghe', 'Lieve rossore da pannolino che migliora'],
-        altri: ['Qualche zona di pelle secca, con bimbo sereno'],
-      },
-    },
-    aCasa: {
-      punti: ['Cambia spesso il pannolino', 'Vestiti di cotone, non troppo coperto', 'Fai una foto alle macchie'],
-      approfondisci: [
-        {
-          titolo: 'Altri consigli',
-          lista: [
-            'Lascia la pelle all’aria per qualche minuto a ogni cambio.',
-            'Lava con acqua tiepida e un detergente delicato.',
-            'Asciuga tamponando, senza strofinare.',
-            'Tieni le unghie corte, così non si graffia.',
-          ],
-        },
-        {
-          titolo: 'Perché la foto è utile',
-          testo: 'Le macchie cambiano in fretta: una foto aiuta la pediatra a capire come erano all’inizio.',
-        },
-      ],
-    },
-    richiamare: {
-      punti: ['Se le macchie si allargano o cambiano', 'Se compare la febbre'],
-      approfondisci: [
-        { titolo: 'Altre situazioni', lista: ['Dopo qualche giorno di cure semplici non vedi miglioramenti', 'Il bimbo è più giù del solito'] },
-        PRONTA_PER_LA_TELEFONATA,
-      ],
-    },
-  },
-
-  /* ------------------------------------------------------------ PIANTO & COLICHE */
-  {
-    id: 'pianto',
-    title: 'Pianto & Coliche',
-    short: 'Piange tanto, coliche',
-    color: '#2EC4B6',
-    shadow: '#20A094',
-    tint: '#E2F7F5',
-    keywords: [
-      'pianto', 'piange', 'piange sempre', 'piange tanto', 'coliche', 'colica', 'non dorme', 'nervoso',
-      'irritabile', 'inconsolabile', 'urla', 'strilla', 'agitato', 'nanna', 'sonno', 'dentini', 'denti',
-      'si inarca', 'capricci',
-    ],
-    cosE: {
-      punti: [
-        'Piangere è il suo modo di parlarti.',
-        'Le coliche sono pianti forti, spesso la sera.',
-        'Di solito passano entro i 3–4 mesi.',
-      ],
-      approfondisci: [
-        {
-          titolo: 'Cosa può voler dire il pianto',
-          lista: ['Fame', 'Sonno', 'Pannolino da cambiare', 'Voglia di coccole', 'Caldo o freddo', 'Dentini in arrivo'],
-        },
-        {
-          titolo: 'Le coliche',
-          testo:
-            'Sono crisi di pianto difficili da calmare in un bimbo che per il resto sta bene, mangia e cresce. Iniziano nelle prime settimane e migliorano da sole. Sono faticose, ma non sono colpa tua.',
-        },
-      ],
-    },
-    segnali: {
-      rosso: {
-        punti: [
-          'Pianto strano, lamentoso, con bimbo molto giù',
-          'Ha meno di 3 mesi, piange e ha la febbre',
-          'Ti senti al limite: metti il bimbo nella culla e chiedi aiuto subito',
-          'Pianto con vomito verde o pancia gonfia e dura',
-          'Pianto dopo una caduta e non si muove come al solito',
-        ],
-        altri: [],
-      },
-      arancione: {
-        punti: ['Non si calma da più di 2–3 ore', 'Il pianto è cambiato all’improvviso', 'Mangia poco o vomita spesso'],
-        altri: ['Pianto insieme a febbre, diarrea o altri disturbi'],
-      },
-      verde: {
-        punti: ['Piange la sera, ma mangia e cresce', 'Si calma in braccio o col dondolio'],
-        altri: ['Si rasserena dopo la poppata o il cambio'],
-      },
-    },
-    aCasa: {
-      punti: ['Controlla: fame, pannolino, caldo, sonno', 'Coccole pelle a pelle e dondolio', 'Se sei esausta, fai cambio con qualcuno'],
-      approfondisci: [
-        {
-          titolo: 'Altre idee per calmarlo',
-          lista: [
-            'Una passeggiata in fascia o in carrozzina.',
-            'Un rumore leggero e continuo, come un “shhh”.',
-            'Quando è tranquillo, un massaggio dolce della pancia in senso orario.',
-          ],
-        },
-        {
-          titolo: 'Anche tu conti',
-          testo:
-            'Se ti senti al limite, metti il bimbo al sicuro nella culla, esci dalla stanza per qualche minuto e chiama qualcuno. Non scuoterlo mai.',
-        },
-      ],
-    },
-    richiamare: {
-      punti: ['Se il pianto ti sembra diverso dal solito', 'Se ti senti molto stanca o giù'],
-      approfondisci: [
-        { titolo: 'Altre situazioni', lista: ['Le crisi aumentano invece di diminuire dopo i 3–4 mesi', 'Ti sembra che cresca poco'] },
-        PRONTA_PER_LA_TELEFONATA,
-      ],
-    },
-  },
+  ...SCHEDE_FEBBRE,
+  ...SCHEDE_RESPIRO,
+  ...SCHEDE_PANCIA,
+  ...SCHEDE_PELLE,
+  ...SCHEDE_TRAUMI,
+  ...SCHEDE_ALTRO,
 ];
 
 export const SYMPTOMS_BY_ID: Record<SymptomId, SymptomSheet> = Object.fromEntries(
   SYMPTOMS.map((s) => [s.id, s]),
 ) as Record<SymptomId, SymptomSheet>;
 
-export const isSymptomId = (v: string): v is SymptomId => v in SYMPTOMS_BY_ID;
+export const isSymptomId = (v: string): v is SymptomId => Object.prototype.hasOwnProperty.call(SYMPTOMS_BY_ID, v);
 
 /* ------------------------------------------------------------------ */
 /* Ricerca testuale con sinonimi (solo filtro, nessuna valutazione)    */
@@ -606,32 +203,43 @@ export const normalize = (s: string) =>
     .trim();
 
 export interface SearchHit {
-  id: SymptomId;
+  kind: 'scheda' | 'guida';
+  id: SymptomId | GuidaId;
   /** Parola chiave che ha fatto scattare la corrispondenza */
   matched: string;
 }
 
+/** Filtra TUTTE le schede e guide per parola (ignora la categoria selezionata): le più pertinenti per prime. */
 export function searchSymptoms(query: string): SearchHit[] {
   const q = normalize(query);
   if (q.length < 2) return [];
-  const hits: SearchHit[] = [];
-  for (const s of SYMPTOMS) {
-    const candidates = [s.title, ...s.keywords];
+  const words = q.split(' ').filter((w) => w.length >= 3);
+  const items: { kind: 'scheda' | 'guida'; id: SymptomId | GuidaId; keys: string[] }[] = [
+    ...SYMPTOMS.map((s) => ({ kind: 'scheda' as const, id: s.id, keys: [s.title, s.short, ...s.keywords] })),
+    ...GUIDE.map((g) => ({ kind: 'guida' as const, id: g.id, keys: [g.title, g.short, ...g.keywords] })),
+  ];
+  const found: { hit: SearchHit; score: number; order: number }[] = [];
+  items.forEach((it, order) => {
     let best: string | null = null;
     let bestScore = 0;
-    for (const k of candidates) {
+    for (const k of it.keys) {
       const nk = normalize(k);
       let score = 0;
       if (nk === q) score = 4;
       else if (nk.startsWith(q)) score = 3;
-      else if (nk.includes(q)) score = 2;
-      else if (nk.length >= 3 && q.includes(nk)) score = 1.5;
+      // inizio di una parola della chiave (es. "testa" in "botta in testa")
+      else if (` ${nk}`.includes(` ${q}`)) score = 2;
+      // a metà parola solo per ricerche lunghe (evita "ape" → "capello", "gola" → "fragola")
+      else if (q.length >= 5 && nk.includes(q)) score = 1.8;
+      // la frase scritta contiene la parola chiave intera (es. "il bimbo scotta")
+      else if (nk.length >= 3 && ` ${q} `.includes(` ${nk} `)) score = 1.5;
+      else if (words.length > 1 && words.every((w) => ` ${nk}`.includes(` ${w}`))) score = 1.2;
       if (score > bestScore) {
         bestScore = score;
         best = k;
       }
     }
-    if (best) hits.push({ id: s.id, matched: best });
-  }
-  return hits;
+    if (best) found.push({ hit: { kind: it.kind, id: it.id, matched: best }, score: bestScore, order });
+  });
+  return found.sort((a, b) => b.score - a.score || a.order - b.order).map((f) => f.hit);
 }

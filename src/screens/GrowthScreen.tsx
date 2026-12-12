@@ -89,6 +89,9 @@ export function GrowthScreen() {
         title="Curva di Crescita OMS"
         subtitle="Inserisci le misurazioni del tuo bimbo (anche quelle del libretto) e guarda la sua curva crescere."
       />
+      <p className="who-badge">
+        <span aria-hidden="true">✅</span> <strong>Curve ufficiali OMS (WHO)</strong> · Child Growth Standards 2006, percentili P3–P97
+      </p>
 
       {/* Profilo bimbo */}
       <div className="card">

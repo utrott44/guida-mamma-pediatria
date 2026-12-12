@@ -14,7 +14,9 @@ import {
   IconSunrise,
   IconWhatsApp,
 } from '../components/icons';
-import { telHref, waToDoctor } from '../lib/links';
+import { waToDoctor } from '../lib/links';
+import { openPediatraModal } from '../lib/feedback';
+import { CallPediatraButton } from '../components/PediatraModal';
 
 const VISIT_TYPES = [
   { id: 'controllo', label: 'Controllo / bilancio', emoji: '📏', color: '#00B8D4', shadow: '#0093AA' },
@@ -48,7 +50,7 @@ function nextDays(n: number) {
   return out;
 }
 
-export function PediatraScreen() {
+export function PediatraScreen({ onInfo }: { onInfo: () => void }) {
   return (
     <div className="screen">
       <section className="profile" aria-label="La tua pediatra">
@@ -72,10 +74,10 @@ export function PediatraScreen() {
       </section>
 
       <div className="btn-stack">
-        <a className="btn btn--coral btn--block btn--lg" href={telHref()}>
+        <CallPediatraButton className="btn btn--coral btn--block btn--lg">
           <IconPhone /> Chiama la pediatra
           <small>{config.phoneDisplay}</small>
-        </a>
+        </CallPediatraButton>
         <a
           className="btn btn--wa btn--block btn--lg"
           href={waToDoctor(`Buongiorno ${config.doctorName}, `)}
@@ -85,6 +87,15 @@ export function PediatraScreen() {
           <IconWhatsApp /> Scrivi su WhatsApp
         </a>
       </div>
+
+      <button type="button" className="faq-link" onClick={onInfo}>
+        <span className="faq-link__emoji" aria-hidden="true">💡</span>
+        <span>
+          <strong>FAQ &amp; Consigli sull’app</strong>
+          <small>Come salvarla sul telefono, da dove arrivano le informazioni, i tuoi suggerimenti</small>
+        </span>
+        <IconArrowRight size={20} />
+      </button>
 
       <Booking />
 
@@ -106,14 +117,14 @@ export function PediatraScreen() {
           </span>
           <IconPhone />
         </a>
-        <a className="useful__row useful__row--teal" href={telHref()}>
+        <button type="button" className="useful__row useful__row--teal useful__row--btn" onClick={openPediatraModal}>
           <span className="useful__num useful__num--sm">Studio</span>
           <span className="useful__txt">
             <strong>{config.doctorName}</strong>
             <small>{config.phoneDisplay}</small>
           </span>
           <IconPhone />
-        </a>
+        </button>
       </section>
     </div>
   );

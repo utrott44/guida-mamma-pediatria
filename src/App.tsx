@@ -6,8 +6,11 @@ import { SheetsScreen } from './screens/SheetsScreen';
 import { GrowthScreen } from './screens/GrowthScreen';
 import { MilkScreen } from './screens/MilkScreen';
 import { PediatraScreen } from './screens/PediatraScreen';
+import { InfoScreen } from './screens/InfoScreen';
+import { GuideScreen } from './screens/GuideScreen';
+import { PediatraModal } from './components/PediatraModal';
 import { sheetsHash, tabOf, useHashRoute, type Tab } from './hooks/useHashRoute';
-import { SYMPTOMS, type SymptomId } from './data/symptoms';
+import { SYMPTOMS, TRUST_TEXT, type SymptomId } from './data/symptoms';
 
 export default function App() {
   const { route, navigate } = useHashRoute();
@@ -39,7 +42,7 @@ export default function App() {
       <a className="skip" href="#main">
         Vai al contenuto
       </a>
-      <Header onHome={() => goTab('sintomi')} />
+      <Header onHome={() => goTab('sintomi')} onInfo={() => navigate('#/info')} />
       <main id="main" className="app-main" key={route.name}>
         {route.name === 'sintomi' && (
           <SymptomsScreen
@@ -55,9 +58,15 @@ export default function App() {
         )}
         {route.name === 'crescita' && <GrowthScreen />}
         {route.name === 'latte' && <MilkScreen />}
-        {route.name === 'pediatra' && <PediatraScreen />}
+        {route.name === 'pediatra' && <PediatraScreen onInfo={() => navigate('#/info')} />}
+        {route.name === 'info' && <InfoScreen />}
+        {route.name === 'guida' && <GuideScreen id={route.id} onBack={() => goTab('sintomi')} />}
       </main>
+      <footer className="app-foot">
+        <p>{TRUST_TEXT}</p>
+      </footer>
       <BottomNav active={tabOf(route)} onSelect={goTab} />
+      <PediatraModal />
     </div>
   );
 }

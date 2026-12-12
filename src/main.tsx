@@ -12,7 +12,8 @@ createRoot(document.getElementById('root')!).render(
 // Service worker registrato SOLO in produzione (npm run build / preview)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+    navigator.serviceWorker
+      .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => {
       /* nessun problema: l'app funziona anche senza */
     });
   });

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { isSymptomId, type SymptomId } from '../data/symptoms';
+import { isGuidaId, type GuidaId } from '../data/guide';
 
 export type Tab = 'sintomi' | 'crescita' | 'latte' | 'pediatra';
 
@@ -8,7 +9,9 @@ export type Route =
   | { name: 'schede'; ids: SymptomId[]; active: SymptomId }
   | { name: 'crescita' }
   | { name: 'latte' }
-  | { name: 'pediatra' };
+  | { name: 'pediatra' }
+  | { name: 'info' }
+  | { name: 'guida'; id: GuidaId };
 
 /** Hash router minimale: #/sintomi, #/schede/febbre,pancia, #/crescita, #/latte, #/pediatra */
 export function parseHash(hash: string): Route {
@@ -18,7 +21,10 @@ export function parseHash(hash: string): Route {
     case 'crescita':
     case 'latte':
     case 'pediatra':
+    case 'info':
       return { name: head };
+    case 'guida':
+      return arg && isGuidaId(arg) ? { name: 'guida', id: arg } : { name: 'sintomi' };
     case 'schede': {
       const ids = (arg ?? '')
         .split(',')
@@ -58,4 +64,5 @@ export function useHashRoute() {
   return { route, navigate };
 }
 
-export const tabOf = (r: Route): Tab => (r.name === 'schede' ? 'sintomi' : r.name);
+export const tabOf = (r: Route): Tab =>
+  r.name === 'schede' || r.name === 'guida' ? 'sintomi' : r.name === 'info' ? 'pediatra' : r.name;

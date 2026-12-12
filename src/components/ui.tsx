@@ -7,7 +7,7 @@ export function Disclaimer({ children }: { children?: ReactNode }) {
   return (
     <p className="disclaimer" role="note">
       <IconInfo size={18} />
-      <span>{children ?? 'Informazioni generali, non sostituiscono la visita. Testi in bozza da validare.'}</span>
+      <span>{children ?? 'Informazioni generali, non sostituiscono la visita. Testi in attesa di validazione clinica.'}</span>
     </p>
   );
 }
@@ -44,6 +44,25 @@ export function Accordion({ title, emoji, defaultOpen = false, accent, children 
           <div className="acc__content">{children}</div>
         </div>
       </div>
+    </section>
+  );
+}
+
+/* ---------------- Sezione sempre aperta (non comprimibile) ---------------- */
+/** Stessa grafica di un Accordion aperto, ma senza pulsante: il contenuto è sempre visibile. */
+export function StaticSection({ title, emoji, accent, children }: Omit<AccordionProps, 'defaultOpen'>) {
+  const id = useId();
+  return (
+    <section
+      className="acc is-open acc--static"
+      aria-labelledby={`${id}-h`}
+      style={accent ? ({ '--acc': accent } as CSSProperties) : undefined}
+    >
+      <h3 className="acc__h acc__h--static" id={`${id}-h`}>
+        {emoji && <span className="acc__emoji" aria-hidden="true">{emoji}</span>}
+        <span className="acc__title">{title}</span>
+      </h3>
+      <div className="acc__content">{children}</div>
     </section>
   );
 }

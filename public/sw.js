@@ -1,5 +1,5 @@
-/* BimboAmico — service worker leggero: cache dell'app shell, nessun dato utente. */
-const VERSION = 'bimboamico-v1';
+/* Bimbio — service worker leggero: cache dell'app shell, nessun dato utente. */
+const VERSION = 'bimbio-v2';
 const SHELL = [
   './',
   './index.html',

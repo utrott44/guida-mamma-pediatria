@@ -1,5 +1,5 @@
 /**
- * ⚙️ CONFIGURAZIONE UNICA DI BIMBOAMICO
+ * ⚙️ CONFIGURAZIONE UNICA DI BIMBIO
  * ------------------------------------------------------------
  * Modifica SOLO questo file per personalizzare nome della pediatra,
  * numeri di telefono/WhatsApp e testi di brand.
@@ -8,7 +8,7 @@
  */
 export const config = {
   /** Nome dell'app (prodotto) */
-  appName: 'BimboAmico',
+  appName: 'Bimbio',
 
   /** Nome della pediatra come appare nell'header e nei messaggi */
   doctorName: 'Dott.ssa Cristina',
@@ -20,7 +20,7 @@ export const config = {
   doctorRole: 'Pediatra di libera scelta',
 
   /** Sottotitolo di brand */
-  tagline: 'Guida Mamma',
+  tagline: 'Guida pediatrica per genitori',
 
   /** Indirizzo / studio (segnaposto) */
   studioAddress: 'Via dei Bimbi 1, 00100 Città',
@@ -40,19 +40,29 @@ export const config = {
   /**
    * URL pubblico dell'app (usato per og:image assoluta e per i link condivisi).
    * Lascia vuoto in sviluppo: a runtime l'app usa l'indirizzo corrente.
-   * Esempio: 'https://bimboamico.example.it'
+   * Esempio: 'https://bimbio.example.it'
    */
   siteUrl: 'https://utrott44.github.io/guida-mamma-pediatria/' as string,
 
   /** Descrizione per anteprime (WhatsApp, social, motori di ricerca) */
   shareDescription:
-    'Schede sintomi, curva di crescita OMS, calcolo latte e contatto diretto con la pediatra. Tutto sul tuo telefono, senza registrazione.',
+    'Guida pediatrica per genitori: schede sintomi basate sui protocolli del Pronto Soccorso Pediatrico Buzzi, curve di crescita OMS e calcolo latte. Gratis, senza registrazione.',
+
+  /** Email per i consigli degli utenti (fallback mailto:) */
+  feedbackEmail: 'raffaele1.trotta@gmail.com',
+
+  /**
+   * Endpoint FormSubmit (servizio terzo) per i consigli e per l'interesse "Chiama il pediatra".
+   * Al primo invio FormSubmit manda una mail di conferma attivazione alla casella indicata.
+   * Unica eccezione alla regola "nessuna chiamata di rete": mai dati clinici o del bambino.
+   */
+  feedbackEndpoint: 'https://formsubmit.co/ajax/raffaele1.trotta@gmail.com',
 
   /** Colore del tema (barra del browser / PWA) */
   themeColor: '#00B8D4',
 } as const;
 
-/** Titolo completo di brand, es. "Dott.ssa Cristina • Guida Mamma" */
+/** Titolo completo di brand, es. "Dott.ssa Cristina • Guida pediatrica per genitori" */
 export const brandTitle = `${config.doctorName} • ${config.tagline}`;
 
 export type AppConfig = typeof config;

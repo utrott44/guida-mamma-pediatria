@@ -1,10 +1,19 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { config } from '../config';
-import { SEMAFORO, SYMPTOMS_BY_ID, type Approfondimento, type SymptomId, type SymptomSheet } from '../data/symptoms';
+import {
+  NOTA_BUZZI,
+  SEMAFORO,
+  SYMPTOMS_BY_ID,
+  type Approfondimento,
+  type Contatto,
+  type SymptomId,
+  type SymptomSheet,
+} from '../data/symptoms';
 import { SymptomArt } from '../components/SymptomArt';
-import { Accordion, Disclaimer } from '../components/ui';
+import { Accordion, Disclaimer, StaticSection } from '../components/ui';
 import { IconArrowLeft, IconChevronDown, IconPhone, IconWhatsApp } from '../components/icons';
-import { appLink, telHref, waShare } from '../lib/links';
+import { appLink, waShare } from '../lib/links';
+import { CallPediatraButton } from '../components/PediatraModal';
 import { sheetsHash } from '../hooks/useHashRoute';
 
 interface Props {
@@ -83,9 +92,15 @@ export function SheetsScreen({ ids, active, onNavigate, onBack }: Props) {
 }
 
 function SheetBody({ sheet }: { sheet: SymptomSheet }) {
+  const fonteId = useId();
   const shareText =
     `📋 ${sheet.title} — scheda informativa di ${config.appName} (${config.doctorName}).\n` +
     `Informazioni generali, non sostituiscono la visita.\n${appLink(`/schede/${sheet.id}`)}`;
+
+  const { rosso, arancione, verde } = sheet.segnali;
+  // ROSSO: tutti i segnali sempre visibili (punti + eventuali altri), mai dentro "Vuoi approfondire?"
+  const rossoTutti = [...rosso.punti, ...rosso.altri];
+  const contattoArancione = arancione.usaContatto ? sheet.contatto : undefined;
 
   return (
     <>
@@ -99,6 +114,21 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
         <SymptomArt id={sheet.id} size={104} className="sheet-hero__art" />
       </header>
 
+      {sheet.fonte && (
+        <button
+          type="button"
+          className="fonte-badge"
+          onClick={() => document.getElementById(fonteId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+        >
+          <span aria-hidden="true">🏥</span>
+          <span>
+            Fonte: <b>Protocollo PS Pediatrico Ospedale V. Buzzi</b>
+          </span>
+        </button>
+      )}
+
+      {sheet.subito && <Subito titolo={sheet.subito.titolo} passi={sheet.subito.passi} contatto={sheet.contatto} />}
+
       <Disclaimer />
 
       <div className="acc-list">
@@ -107,32 +137,42 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
           <Approfondisci items={sheet.cosE.approfondisci} />
         </Accordion>
 
-        <Accordion title="Segnali da non ignorare" emoji="🚦" defaultOpen accent={sheet.color}>
+        {/* Sezione NON comprimibile: il semaforo (e soprattutto il rosso) resta sempre visibile */}
+        <StaticSection title="Segnali da non ignorare" emoji="🚦" accent={sheet.color}>
           <div className="semaforo">
-            <SemaforoBlock tone="rosso" items={sheet.segnali.rosso.punti}>
+            <SemaforoBlock tone="rosso" items={rossoTutti}>
               <a className="btn btn--red btn--sm" href="tel:112">
                 <IconPhone size={18} /> Chiama 112
               </a>
             </SemaforoBlock>
-            <SemaforoBlock tone="arancione" items={sheet.segnali.arancione.punti}>
-              <a className="btn btn--orange btn--sm" href={telHref()}>
-                <IconPhone size={18} /> Chiama la pediatra
-              </a>
+            <SemaforoBlock tone="arancione" items={arancione.punti} action={arancione.azione}>
+              {contattoArancione ? (
+                <a className="btn btn--orange btn--sm" href={`tel:${contattoArancione.tel}`}>
+                  <IconPhone size={18} /> {contattoArancione.label} {contattoArancione.numero}
+                </a>
+              ) : (
+                <CallPediatraButton className="btn btn--orange btn--sm">
+                  <IconPhone size={18} /> Chiama la pediatra
+                </CallPediatraButton>
+              )}
             </SemaforoBlock>
-            <SemaforoBlock tone="verde" items={sheet.segnali.verde.punti} />
+            <SemaforoBlock tone="verde" items={verde.punti} />
           </div>
           <Approfondisci
             items={[
-              { titolo: 'Altri segnali rossi · chiama il 112', lista: sheet.segnali.rosso.altri },
-              { titolo: 'Altri segnali arancioni · chiama la pediatra oggi', lista: sheet.segnali.arancione.altri },
-              { titolo: 'Altri segnali verdi · di solito si resta a casa', lista: sheet.segnali.verde.altri },
+              {
+                titolo: `Altri segnali arancioni · ${(arancione.azione ?? SEMAFORO.arancione.action).toLowerCase()}`,
+                lista: arancione.altri,
+              },
+              { titolo: 'Altri segnali verdi · di solito si resta a casa', lista: verde.altri },
               {
                 titolo: 'Come leggere il semaforo',
-                testo: 'È uguale per tutte le schede e serve solo a orientarti: non sostituisce il parere della pediatra. Nel dubbio, chiama.',
+                testo:
+                  'Il semaforo descrive i segnali, non fa diagnosi: serve solo a orientarti e non sostituisce il parere della pediatra. Basta un solo segnale rosso per chiamare il 112 o andare in Pronto Soccorso. Nel dubbio, chiama.',
               },
             ]}
           />
-        </Accordion>
+        </StaticSection>
 
         <Accordion title="Cosa puoi fare a casa" emoji="🏡" defaultOpen accent={sheet.color}>
           <QuickPoints items={sheet.aCasa.punti} check />
@@ -142,9 +182,12 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
         <Accordion title="Quando richiamare" emoji="📞" defaultOpen accent={sheet.color}>
           <QuickPoints items={sheet.richiamare.punti} />
           <div className="btn-stack">
-            <a className="btn btn--coral btn--block" href={telHref()}>
-              <IconPhone /> Chiama la pediatra
-            </a>
+            {contattoArancione && (
+              <a className="btn btn--teal btn--block" href={`tel:${contattoArancione.tel}`}>
+                <IconPhone /> {contattoArancione.label} {contattoArancione.numero}
+              </a>
+            )}
+            <CallPediatraButton className="btn btn--coral btn--block" />
             <a className="btn btn--wa btn--block" href={waShare(shareText)} target="_blank" rel="noopener noreferrer">
               <IconWhatsApp /> Condividi su WhatsApp
             </a>
@@ -152,7 +195,51 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
           <Approfondisci items={sheet.richiamare.approfondisci} />
         </Accordion>
       </div>
+
+      {sheet.fonte && (
+        <section className="fonte" id={fonteId} aria-labelledby={`${fonteId}-t`}>
+          <h3 id={`${fonteId}-t`}>
+            <span aria-hidden="true">📚</span> Fonti di questa scheda
+          </h3>
+          <p>{NOTA_BUZZI}</p>
+          <ul>
+            {sheet.fonte.protocolli.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          {sheet.fonte.nota && <p className="fonte__nota">{sheet.fonte.nota}</p>}
+        </section>
+      )}
     </>
+  );
+}
+
+/** Primi passi in emergenza: blocco statico, sempre visibile in cima alla scheda */
+function Subito({ titolo, passi, contatto }: { titolo: string; passi: string[]; contatto?: Contatto }) {
+  return (
+    <section className="subito" aria-label={titolo}>
+      <h3 className="subito__head">
+        <span className="subito__icon" aria-hidden="true">
+          🆘
+        </span>
+        {titolo}
+      </h3>
+      <ol>
+        {passi.map((t, i) => (
+          <li key={i}>{t}</li>
+        ))}
+      </ol>
+      <div className="subito__cta">
+        <a className="btn btn--red btn--block" href="tel:112">
+          <IconPhone /> Chiama 112
+        </a>
+        {contatto && (
+          <a className="btn btn--teal btn--block" href={`tel:${contatto.tel}`}>
+            <IconPhone /> {contatto.label} {contatto.numero}
+          </a>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -203,20 +290,25 @@ function Approfondisci({ items }: { items: Approfondimento[] }) {
 function SemaforoBlock({
   tone,
   items,
+  action,
   children,
 }: {
   tone: keyof typeof SEMAFORO;
   items: string[];
+  /** Azione specifica della scheda (es. Centro Antiveleni); altrimenti quella standard del semaforo */
+  action?: string;
   children?: ReactNode;
 }) {
   const s = SEMAFORO[tone];
+  if (!items.length) return null;
+  const azione = action ?? s.action;
   return (
-    <section className={`sem sem--${tone}`} aria-label={`${s.label}: ${s.action}`}>
+    <section className={`sem sem--${tone}`} aria-label={`${s.label}: ${azione}`}>
       <header className="sem__head">
         <span className="sem__light" aria-hidden="true" />
         <div>
           <strong>{s.label}</strong>
-          <span>{s.action}</span>
+          <span>{azione}</span>
         </div>
       </header>
       <ul>
