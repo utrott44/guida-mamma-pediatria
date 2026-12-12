@@ -214,7 +214,7 @@ export const SCHEDE_PELLE: SymptomSheet[] = [
     },
     fonte: {
       protocolli: [FONTI.sepsi, FONTI.meningite, FONTI.porpora, triage('Problemi dermatologici'), triage('Alterazione della temperatura corporea')],
-      nota: 'Il consiglio sulla pelle scura non è nei protocolli Buzzi: da validare.',
+      nota: 'Il consiglio sulla pelle scura non è nei protocolli ospedalieri: da validare.',
     },
   },
 

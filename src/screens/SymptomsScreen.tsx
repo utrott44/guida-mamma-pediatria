@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { CATEGORIE, NOTA_BUZZI, SYMPTOMS_BY_ID, TRUST_TEXT, searchSymptoms, type CategoriaId, type SymptomId, type Voce } from '../data/symptoms';
+import { CATEGORIE, NOTA_FONTI, SYMPTOMS_BY_ID, TRUST_TEXT, searchSymptoms, type CategoriaId, type SymptomId, type Voce } from '../data/symptoms';
 import { GUIDE_BY_ID } from '../data/guide';
 import { ShareCard } from '../components/ShareCard';
 import { SymptomArt } from '../components/SymptomArt';
@@ -157,14 +157,14 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo }: Pr
         ))}
       </ul>
 
-      <p className="buzzi-note" role="note">
-        <span className="buzzi-note__icon" aria-hidden="true">
+      <p className="fonti-note" role="note">
+        <span className="fonti-note__icon" aria-hidden="true">
           🏥
         </span>
         <span>
           <strong>Fonti.</strong> {TRUST_TEXT}
           <br />
-          {NOTA_BUZZI}
+          {NOTA_FONTI}
         </span>
       </p>
 

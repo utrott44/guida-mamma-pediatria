@@ -3,7 +3,7 @@ import { GUIDE_BY_ID, type GuidaId } from '../data/guide';
 import { Disclaimer } from '../components/ui';
 import { IconArrowLeft, IconPhone } from '../components/icons';
 import { CallPediatraButton } from '../components/PediatraModal';
-import { NOTA_BUZZI } from '../data/symptoms';
+import { NOTA_FONTI } from '../data/symptoms';
 
 export function GuideScreen({ id, onBack }: { id: GuidaId; onBack: () => void }) {
   const g = GUIDE_BY_ID[id];
@@ -82,7 +82,7 @@ export function GuideScreen({ id, onBack }: { id: GuidaId; onBack: () => void })
           <h3>
             <span aria-hidden="true">📚</span> Fonte
           </h3>
-          <p>{NOTA_BUZZI}</p>
+          <p>{NOTA_FONTI}</p>
           <ul>
             {g.fonti.map((f) => (
               <li key={f}>{f}</li>

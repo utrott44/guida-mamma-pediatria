@@ -2656,8 +2656,8 @@ p {
   filter: saturate(0.6);
 }
 
-/* Nota sui protocolli Buzzi */
-.buzzi-note {
+/* Nota sulle fonti */
+.fonti-note {
   display: flex;
   gap: 10px;
   align-items: flex-start;
@@ -2670,7 +2670,7 @@ p {
   font-weight: 700;
   color: var(--ink-2);
 }
-.buzzi-note__icon {
+.fonti-note__icon {
   flex: none;
   width: 32px;
   height: 32px;

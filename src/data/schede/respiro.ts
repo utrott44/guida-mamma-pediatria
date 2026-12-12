@@ -2,7 +2,7 @@
 import type { Approfondimento, SymptomSheet } from '../symptoms';
 import { COLORI, FONTI, PRONTA_PER_LA_TELEFONATA, triage } from './comuni';
 
-/** Valori di riferimento del protocollo Bronchiolite Buzzi (2023) */
+/** Valori di riferimento del protocollo Bronchiolite (2023) */
 const CONTARE_IL_RESPIRO: Approfondimento = {
   titolo: 'Come contare il respiro',
   testo:

@@ -138,12 +138,12 @@ export const SCHEDE_PANCIA: SymptomSheet[] = [
       protocolli: [
         FONTI.gastroGenitori,
         FONTI.gastro,
-        'IDI_BUZ_PSP_09 Ondansetron orale nel vomito acuto da gastroenterite (Rev. 02, 2023) – solo informazione generale, nessuna dose',
+        'Ondansetron orale nel vomito acuto da gastroenterite (Rev. 02, 2023) – solo informazione generale, nessuna dose',
         triage('Problemi gastroenterologici'),
         triage('Dolore addominale'),
         FONTI.sanguinamento,
       ],
-      nota: 'La parte su rigurgito e crescita non deriva da un protocollo Buzzi specifico.',
+      nota: 'La parte su rigurgito e crescita non deriva da un protocollo ospedaliero specifico.',
     },
   },
 

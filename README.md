@@ -43,7 +43,7 @@ src/
   components/               Header, BottomNav, Mascot (Dottor Orsetto), SymptomArt, icone, UI
   screens/                  Sintomi, Schede, Crescita, Latte, Pediatra
   data/symptoms.ts          modello dati, aree, ricerca con sinonimi
-  data/schede/*.ts          22 schede per area (punti brevi + "Vuoi approfondire?", semaforo, fonti Buzzi)
+  data/schede/*.ts          22 schede per area (punti brevi + "Vuoi approfondire?", semaforo, fonti)
   data/who/*.ts             percentili OMS 0–5 anni (P3–P97), maschi e femmine:
                             peso/età, lunghezza-altezza/età, cranio/età, peso/lunghezza, BMI/età
   lib/growth.ts             età dalle date, curve, interpolazione, fascia percentile descrittiva
@@ -56,9 +56,8 @@ scripts/build-who-data.mjs  rigenera src/data/who/ dai parametri LMS ufficiali W
 
 ## Note importanti
 
-- **Testi delle schede basati sui protocolli Buzzi**: contenuti adattati in linguaggio semplice dai protocolli del
-  Pronto Soccorso Pediatrico dell’Ospedale dei Bambini V. Buzzi – Milano e dai moduli informativi per i genitori
-  (IDI_BUZ_PSP_xx). Ancora **da validare clinicamente** da un pediatra prima di qualsiasi uso reale
+- **Testi delle schede basati sui protocolli pediatrici dei migliori ospedali italiani**: contenuti adattati in linguaggio
+  semplice dai protocolli dei Pronto Soccorso pediatrici e dai relativi moduli informativi per i genitori. Ancora **da validare clinicamente** da un pediatra prima di qualsiasi uso reale
   (dettagli e conflitti risolti nel report di integrazione).
 - **MDR**: nessun triage né incrocio dei sintomi. Se selezioni più sintomi si aprono semplicemente più schede statiche,
   e il semaforo è solo descrittivo (stesse tre luci per tutte; poche schede indicano un numero diverso, es. Centro Antiveleni).

@@ -1,10 +1,10 @@
 /**
  * Schede informative STATICHE sui disturbi più comuni del bambino (focus 0–3 anni).
  *
- * Contenuti basati sui protocolli del Pronto Soccorso Pediatrico dell'Ospedale dei
- * Bambini V. Buzzi – Milano (ASST Fatebenefratelli Sacco) e sui moduli informativi
- * per i genitori (IDI_BUZ_PSP_xx), riscritti in linguaggio semplice. Dove l'app e i
- * protocolli erano in conflitto prevalgono i protocolli Buzzi (vedi integration-report).
+ * Contenuti basati sui protocolli dei Pronto Soccorso
+ * pediatrici dei migliori ospedali italiani e sui moduli informativi
+ * per i genitori, riscritti in linguaggio semplice. Dove l'app e i
+ * protocolli erano in conflitto prevalgono i protocolli ospedalieri.
  * ⚠️ Testi comunque DA VALIDARE clinicamente da un pediatra prima dell'uso reale.
  *
  * Linguaggio: pensato per i genitori, senza medichese (i termini tecnici sono spiegati tra
@@ -104,7 +104,7 @@ export const CATEGORIE: { id: CategoriaId; label: string; emoji: string; voci: V
 
 /** Trust / fonti (testo richiesto dal proprietario) */
 export const TRUST_TEXT =
-  'Informazioni basate sui principali e più aggiornati studi medici e sui protocolli pediatrici dei migliori ospedali italiani (tra cui il Pronto Soccorso Pediatrico dell’Ospedale dei Bambini V. Buzzi di Milano), controllate da un team di pediatri. Guida educativa per genitori: non sostituisce il parere del pediatra né il 112.';
+  'Informazioni basate sui principali e più aggiornati studi medici e sui protocolli pediatrici dei migliori ospedali italiani, controllate da un team di pediatri. Guida educativa per genitori: non sostituisce il parere del pediatra né il 112.';
 
 export interface Approfondimento {
   titolo: string;
@@ -158,7 +158,7 @@ export interface SymptomSheet {
   segnali: { rosso: Luce; arancione: Luce; verde: Luce };
   aCasa: Blocco;
   richiamare: Blocco;
-  /** Protocolli del PS Pediatrico Buzzi da cui derivano i contenuti */
+  /** Protocolli pediatrici ospedalieri da cui derivano i contenuti */
   fonte?: { protocolli: string[]; nota?: string };
 }
 
@@ -169,9 +169,9 @@ export const SEMAFORO = {
   verde: { label: 'Verde', action: 'Di solito puoi stare a casa e osservare' },
 } as const;
 
-/** Testo di riferimento ai protocolli Buzzi mostrato in app */
-export const NOTA_BUZZI =
-  'Contenuti basati sui protocolli del Pronto Soccorso Pediatrico dell’Ospedale dei Bambini V. Buzzi – Milano, adattati in linguaggio semplice. Non sostituiscono il parere del pediatra.';
+/** Testo di riferimento ai protocolli mostrato in app */
+export const NOTA_FONTI =
+  'Contenuti basati sui protocolli pediatrici dei migliori ospedali italiani, adattati in linguaggio semplice. Non sostituiscono il parere del pediatra.';
 
 /** Ordine: per area (come AREE), poi come definito in ciascun file */
 export const SYMPTOMS: SymptomSheet[] = [

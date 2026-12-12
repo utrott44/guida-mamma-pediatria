@@ -316,7 +316,7 @@ export const SCHEDE_FEBBRE: SymptomSheet[] = [
         {
           titolo: 'Le medicine per la febbre',
           testo:
-            'Nei bimbi che hanno avuto convulsioni, il protocollo Buzzi indica di dare l’antifebbrile (paracetamolo, nella dose per il suo peso) quando la febbre supera i 38 °C sotto l’ascella. Serve a farlo stare meglio: non previene una nuova crisi.',
+            'Nei bimbi che hanno avuto convulsioni, i protocolli pediatrici ospedalieri indicano di dare l’antifebbrile (paracetamolo, nella dose per il suo peso) quando la febbre supera i 38 °C sotto l’ascella. Serve a farlo stare meglio: non previene una nuova crisi.',
         },
         {
           titolo: 'Cosa NON fare',

@@ -28,8 +28,8 @@ const FAQ: { q: string; emoji: string; a: React.ReactNode }[] = [
       <>
         <p>{TRUST_TEXT}</p>
         <p>
-          Le schede si basano sui protocolli e sui moduli per i genitori del Pronto Soccorso Pediatrico dell’Ospedale dei Bambini V. Buzzi di
-          Milano; ogni scheda indica il protocollo di riferimento. Le curve di crescita usano le tabelle ufficiali OMS/WHO (Child Growth
+          Le schede si basano sui protocolli pediatrici dei migliori ospedali italiani e sui relativi moduli informativi per i genitori,
+          adattati in linguaggio semplice. Le curve di crescita usano le tabelle ufficiali OMS/WHO (Child Growth
           Standards).
         </p>
       </>

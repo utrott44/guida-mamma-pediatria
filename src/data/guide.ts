@@ -1,7 +1,7 @@
 /**
- * "Guide pratiche": moduli informativi Buzzi per i genitori, riscritti in linguaggio semplice.
+ * "Guide pratiche": moduli informativi ospedalieri per i genitori, riscritti in linguaggio semplice.
  * Sono schede STATICHE (nessuna valutazione personalizzata, nessuna dose di farmaci).
- * Fonte: moduli IDI_BUZ_PSP del Pronto Soccorso Pediatrico, Ospedale dei Bambini V. Buzzi – Milano.
+ * Fonte: moduli informativi per i genitori dei Pronto Soccorso pediatrici dei migliori ospedali italiani.
  */
 export type GuidaId = 'distanziatore' | 'urinocoltura' | 'febbre-casa' | 'alcol-sostanze';
 
@@ -73,7 +73,7 @@ export const GUIDE: Guida[] = [
           'Se dopo lo spray il respiro non migliora, fa fatica o ha le labbra bluastre, chiama il 112. Per dubbi su quando e quanto usarlo, chiedi alla pediatra: la scheda “Asma e fischi” spiega i segnali da non ignorare.',
       },
     ],
-    fonti: ['IDI_BUZ_PSP_05 Come utilizzare un distanziatore (Rev. 01, 2021)'],
+    fonti: ['Come utilizzare un distanziatore (Rev. 01, 2021)'],
   },
   {
     id: 'urinocoltura',
@@ -122,7 +122,7 @@ export const GUIDE: Guida[] = [
         ],
       },
     ],
-    fonti: ['IDI_BUZ_PSP_17 Urinocoltura: come raccogliere le urine (Rev. 0, 2020)'],
+    fonti: ['Urinocoltura: come raccogliere le urine (Rev. 0, 2020)'],
   },
   {
     id: 'febbre-casa',
@@ -204,7 +204,7 @@ export const GUIDE: Guida[] = [
         testo: 'Se pensi di aver dato per errore una dose sbagliata, chiama subito il Centro Antiveleni: Milano 02 6610 1029 – Pavia 0382 24444.',
       },
     ],
-    fonti: ['IDI_BUZ_PSP_08 Gestione della febbre: consigli medico-infermieristici (Rev. 03, 2021)'],
+    fonti: ['Gestione della febbre: consigli medico-infermieristici (Rev. 03, 2021)'],
   },
   {
     id: 'alcol-sostanze',
@@ -270,7 +270,7 @@ export const GUIDE: Guida[] = [
         ],
       },
     ],
-    fonti: ['IDI_BUZ_PSP_14 Guida pratica alla prevenzione e al riconoscimento precoce di segni e sintomi da abuso alcolico o da altre sostanze (Rev. 0, 2020)'],
+    fonti: ['Guida pratica alla prevenzione e al riconoscimento precoce di segni e sintomi da abuso alcolico o da altre sostanze (Rev. 0, 2020)'],
   },
 ];
 

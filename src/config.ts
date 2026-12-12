@@ -46,7 +46,7 @@ export const config = {
 
   /** Descrizione per anteprime (WhatsApp, social, motori di ricerca) */
   shareDescription:
-    'Guida pediatrica per genitori: schede sintomi basate sui protocolli del Pronto Soccorso Pediatrico Buzzi, curve di crescita OMS e calcolo latte. Gratis, senza registrazione.',
+    'Guida pediatrica per genitori: schede sintomi basate sui protocolli pediatrici dei migliori ospedali italiani, curve di crescita OMS e calcolo latte. Gratis, senza registrazione.',
 
   /** Email per i consigli degli utenti (fallback mailto:) */
   feedbackEmail: 'raffaele1.trotta@gmail.com',

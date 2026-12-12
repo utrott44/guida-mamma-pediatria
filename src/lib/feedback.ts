@@ -69,7 +69,7 @@ export async function copyText(text: string): Promise<boolean> {
 /* ---- Condivisione tra genitori (nessun tracking) ---- */
 export const shareUrl = () => window.location.origin + window.location.pathname;
 export const shareText = (url: string) =>
-  `Ti giro ${config.appName}, una guida pediatrica super chiara (basata sui protocolli del Buzzi, più curve di crescita OMS) per quando hai mille dubbi col bimbo alle 2 di notte! È gratis e non serve registrarsi: ${url}`;
+  `Ti giro ${config.appName}, una guida pediatrica super chiara (basata sui protocolli pediatrici dei migliori ospedali italiani, più curve di crescita OMS) per quando hai mille dubbi col bimbo alle 2 di notte! È gratis e non serve registrarsi: ${url}`;
 
 export async function shareApp(): Promise<void> {
   const url = shareUrl();

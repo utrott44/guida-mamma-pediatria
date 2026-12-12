@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { config } from '../config';
 import {
-  NOTA_BUZZI,
+  NOTA_FONTI,
   SEMAFORO,
   SYMPTOMS_BY_ID,
   type Approfondimento,
@@ -122,7 +122,7 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
         >
           <span aria-hidden="true">🏥</span>
           <span>
-            Fonte: <b>Protocollo PS Pediatrico Ospedale V. Buzzi</b>
+            Fonte: <b>Protocolli pediatrici dei migliori ospedali italiani</b>
           </span>
         </button>
       )}
@@ -201,7 +201,7 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
           <h3 id={`${fonteId}-t`}>
             <span aria-hidden="true">📚</span> Fonti di questa scheda
           </h3>
-          <p>{NOTA_BUZZI}</p>
+          <p>{NOTA_FONTI}</p>
           <ul>
             {sheet.fonte.protocolli.map((p) => (
               <li key={p}>{p}</li>

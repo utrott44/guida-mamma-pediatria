@@ -401,7 +401,7 @@ export const SCHEDE_TRAUMI: SymptomSheet[] = [
         triage('Problemi oculistici e traumi dell’occhio'),
         FONTI.febbreGenitori,
       ],
-      nota: 'Il consiglio sul monossido di carbonio non è nei protocolli Buzzi: da validare.',
+      nota: 'Il consiglio sul monossido di carbonio non è nei protocolli ospedalieri: da validare.',
     },
   },
 
@@ -520,7 +520,7 @@ export const SCHEDE_TRAUMI: SymptomSheet[] = [
     },
     fonte: {
       protocolli: [FONTI.ustioni, triage('Ustioni (calore, chimico, elettrica)'), FONTI.intossicazioni],
-      nota: 'Alcuni consigli di primo soccorso (niente ghiaccio o rimedi casalinghi, togliere anelli, staccare la corrente, regola del palmo) e la prevenzione non sono nei protocolli Buzzi: da validare.',
+      nota: 'Alcuni consigli di primo soccorso (niente ghiaccio o rimedi casalinghi, togliere anelli, staccare la corrente, regola del palmo) e la prevenzione non sono nei protocolli ospedalieri: da validare.',
     },
   },
 ];

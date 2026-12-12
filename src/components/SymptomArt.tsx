@@ -171,7 +171,7 @@ function Pianto() {
 }
 
 /* ---------------------------------------------------------------- */
-/* Nuove illustrazioni (schede basate sui protocolli Buzzi)          */
+/* Nuove illustrazioni (schede basate sui protocolli pediatrici ospedalieri)          */
 /* ---------------------------------------------------------------- */
 const FONT = 'Nunito, system-ui, sans-serif';
 const RED = '#FF4F5E';
