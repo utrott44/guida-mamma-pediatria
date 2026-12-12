@@ -1,25 +1,21 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { createPortal } from 'react-dom';
 import { CATEGORIE, SYMPTOMS_BY_ID, searchSymptoms, type CategoriaId, type SymptomId, type Voce } from '../data/symptoms';
 import { GUIDE_BY_ID } from '../data/guide';
 import { ShareCard } from '../components/ShareCard';
 import { PediatraCta } from '../components/PediatraCta';
 import { SymptomArt } from '../components/SymptomArt';
-import { IconArrowRight, IconCheck, IconClose, IconNavLatte, IconSearch } from '../components/icons';
+import { IconArrowRight, IconClose, IconNavLatte, IconSearch } from '../components/icons';
 
 const EXAMPLES = ['scotta', 'tosse', 'puntini', 'vomito', 'botta in testa', 'distanziatore'];
 
 interface Props {
-  selected: SymptomId[];
-  onToggle: (id: SymptomId) => void;
-  onClear: () => void;
-  onOpen: () => void;
+  onOpenSheet: (id: SymptomId) => void;
   onGo: (hash: string) => void;
   cat: CategoriaId;
   onCat: (c: CategoriaId) => void;
 }
 
-export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo, cat, onCat }: Props) {
+export function SymptomsScreen({ onOpenSheet, onGo, cat, onCat }: Props) {
   const [query, setQuery] = useState('');
   const catRef = useRef<HTMLDivElement>(null);
   // Al ritorno da una scheda, porta in vista la pill della categoria ancora selezionata
@@ -29,14 +25,14 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo, cat,
   const categoria = CATEGORIE.find((c) => c.id === cat) ?? CATEGORIE[0];
   const hits = useMemo(() => searchSymptoms(query), [query]);
   const searching = query.trim().length >= 2;
-  
+
   return (
-    <div className={`screen ${selected.length ? 'has-bar' : ''}`}>
+    <div className="screen">
       <div className="hero-hello">
         <h2>
           Ciao! <span aria-hidden="true">👋</span>
         </h2>
-        <p>Cosa succede al tuo bimbo? Cerca con parole tue, o scegli una categoria e tocca uno o più riquadri per leggere le schede.</p>
+        <p>Cosa succede al tuo bimbo? Cerca con parole tue, o scegli una categoria e tocca un sintomo per aprire subito la scheda.</p>
       </div>
 
       {/* Ricerca */}
@@ -84,7 +80,7 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo, cat,
               if (h.kind === 'guida') {
                 const g = GUIDE_BY_ID[h.id as keyof typeof GUIDE_BY_ID];
                 return (
-                  <li key={`g-${h.id}`}>
+                  <li key={`g-${g.id}`}>
                     <a className="hit" href={`#/guida/${g.id}`} style={{ '--c': g.color, '--t': g.tint } as CSSProperties}>
                       <span className="hit__art" aria-hidden="true">
                         <span className="emoji-art">{g.emoji}</span>
@@ -102,15 +98,13 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo, cat,
               }
               const sid = h.id as SymptomId;
               const s = SYMPTOMS_BY_ID[sid];
-              const isSel = selected.includes(sid);
               return (
                 <li key={sid}>
                   <button
                     type="button"
-                    className={`hit ${isSel ? 'is-selected' : ''}`}
+                    className="hit"
                     style={{ '--c': s.color, '--t': s.tint } as CSSProperties}
-                    aria-pressed={isSel}
-                    onClick={() => onToggle(sid)}
+                    onClick={() => onOpenSheet(sid)}
                   >
                     <span className="hit__art">
                       <SymptomArt id={sid} size={40} />
@@ -120,7 +114,7 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo, cat,
                       <small>per “{h.matched}”</small>
                     </span>
                     <span className="hit__check" aria-hidden="true">
-                      {isSel ? <IconCheck size={18} /> : '+'}
+                      <IconArrowRight size={18} />
                     </span>
                   </button>
                 </li>
@@ -157,7 +151,7 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo, cat,
       <ul className="tiles" id="cat-panel" role="tabpanel" aria-labelledby={`cat-${cat}`}>
         {categoria.voci.map((v, i) => (
           <li key={`${v.kind}-${v.id}`} style={{ '--i': i } as CSSProperties}>
-            <VoceTile v={v} selected={selected} onToggle={onToggle} featured={v.kind === 'scheda' && v.id === 'pancia'} />
+            <VoceTile v={v} onOpenSheet={onOpenSheet} featured={v.kind === 'scheda' && v.id === 'pancia'} />
           </li>
         ))}
       </ul>
@@ -193,23 +187,11 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo, cat,
       <PediatraCta />
 
       <ShareCard />
-
-      {createPortal(
-      <div className={`select-bar ${selected.length ? 'is-visible' : ''}`} aria-hidden={!selected.length}>
-        <button type="button" className="select-bar__clear" onClick={onClear} tabIndex={selected.length ? 0 : -1} aria-label="Deseleziona tutti i sintomi">
-          <IconClose size={20} />
-        </button>
-        <button type="button" className="btn btn--teal btn--block" onClick={onOpen} tabIndex={selected.length ? 0 : -1}>
-          Apri le schede ({selected.length}) <IconArrowRight size={20} />
-        </button>
-      </div>,
-        document.body,
-      )}
     </div>
   );
 }
 
-function VoceTile({ v, selected, onToggle, featured }: { v: Voce; selected: SymptomId[]; onToggle: (id: SymptomId) => void; featured?: boolean }) {
+function VoceTile({ v, onOpenSheet, featured }: { v: Voce; onOpenSheet: (id: SymptomId) => void; featured?: boolean }) {
   if (v.kind === 'guida') {
     const g = GUIDE_BY_ID[v.id];
     return (
@@ -223,20 +205,15 @@ function VoceTile({ v, selected, onToggle, featured }: { v: Voce; selected: Symp
     );
   }
   const s = SYMPTOMS_BY_ID[v.id];
-  const isSel = selected.includes(s.id);
   return (
     <button
       type="button"
-      className={`tile ${isSel ? 'is-selected' : ''} ${featured ? 'tile--featured' : ''}`}
+      className={`tile ${featured ? 'tile--featured' : ''}`}
       style={{ '--c': s.color, '--s': s.shadow } as CSSProperties}
-      aria-pressed={isSel}
-      aria-label={`${s.title}: ${s.short}${isSel ? ' (selezionato)' : ''}`}
-      onClick={() => onToggle(s.id)}
+      aria-label={`${s.title}: ${s.short}`}
+      onClick={() => onOpenSheet(s.id)}
     >
       <span className="tile__dots" aria-hidden="true" />
-      <span className="tile__check" aria-hidden="true">
-        <IconCheck size={16} />
-      </span>
       <SymptomArt id={s.id} className="tile__art" size={78} />
       <span className="tile__label">{s.title}</span>
     </button>

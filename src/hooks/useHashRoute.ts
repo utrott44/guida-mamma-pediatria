@@ -6,7 +6,7 @@ export type Tab = 'sintomi' | 'crescita' | 'latte';
 
 export type Route =
   | { name: 'sintomi' }
-  | { name: 'schede'; ids: SymptomId[]; active: SymptomId }
+  | { name: 'schede'; id: SymptomId }
   | { name: 'crescita' }
   | { name: 'latte' }
   | { name: 'info' }
@@ -23,23 +23,22 @@ export function parseHash(hash: string): Route {
       return { name: head };
     case 'guida':
       return arg && isGuidaId(arg) ? { name: 'guida', id: arg } : { name: 'sintomi' };
-    case 'schede': {
-      const ids = (arg ?? '')
+    case 'schede':
+    case 'scheda': {
+      // Una sola scheda per volta; i vecchi link multipli (#/schede/febbre,respiro) aprono la prima scheda valida
+      const first = (arg ?? '')
         .split(',')
         .map((s) => decodeURIComponent(s))
-        .filter(isSymptomId)
-        .filter((v, i, a) => a.indexOf(v) === i);
-      if (ids.length === 0) return { name: 'sintomi' };
-      const active = arg2 && isSymptomId(arg2) && ids.includes(arg2) ? arg2 : ids[0];
-      return { name: 'schede', ids, active };
+        .find(isSymptomId);
+      void arg2;
+      return first ? { name: 'schede', id: first } : { name: 'sintomi' };
     }
     default:
       return { name: 'sintomi' };
   }
 }
 
-export const sheetsHash = (ids: SymptomId[], active?: SymptomId) =>
-  `#/schede/${ids.join(',')}${active && active !== ids[0] ? `/${active}` : ''}`;
+export const sheetHash = (id: SymptomId) => `#/schede/${id}`;
 
 /** Vecchi link #/pediatra (tab rimossa): reindirizza alla home sintomi */
 const OLD_PEDIATRA = /^#\/?pediatra\/?$/;
@@ -53,9 +52,10 @@ const normalizeHash = () => {
       const d = decodeURIComponent(s);
       return (SCHEDE_NASCOSTE as Record<string, string | undefined>)[d] ?? d;
     };
-    const newIds = ids.split(',').map(map).filter((v, i, a) => a.indexOf(v) === i).join(',');
-    const newActive = active ? map(active) : undefined;
-    const next = '#/schede/' + newIds + (newActive ? '/' + newActive : '');
+    void active;
+    // vecchi link multipli: resta solo la prima scheda
+    const first = ids.split(',').map(map).find((s) => isSymptomId(s)) ?? '';
+    const next = first ? '#/schede/' + first : '#/sintomi';
     if (next !== window.location.hash) history.replaceState(null, '', next);
   }
 };

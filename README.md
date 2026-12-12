@@ -59,7 +59,7 @@ scripts/build-who-data.mjs  rigenera src/data/who/ dai parametri LMS ufficiali W
 - **Testi delle schede basati sui protocolli pediatrici dei migliori ospedali italiani**: contenuti adattati in linguaggio
   semplice dai protocolli dei Pronto Soccorso pediatrici e dai relativi moduli informativi per i genitori. Ancora **da validare clinicamente** da un pediatra prima di qualsiasi uso reale
   (dettagli e conflitti risolti nel report di integrazione).
-- **MDR**: nessun triage né incrocio dei sintomi. Se selezioni più sintomi si aprono semplicemente più schede statiche,
+- **MDR**: nessun triage né incrocio dei sintomi. Ogni sintomo apre la sua scheda statica,
   e il semaforo è solo descrittivo (stesse tre luci per tutte; poche schede indicano un numero diverso, es. Centro Antiveleni).
   I segnali rossi sono sempre tutti visibili, mai dentro sezioni espandibili.
 - **Curve OMS 0–5 anni**: i percentili sono calcolati con P = M·(1+L·S·z)^(1/L) dai parametri LMS ufficiali

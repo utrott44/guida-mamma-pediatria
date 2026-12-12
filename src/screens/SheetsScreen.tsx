@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { config } from '../config';
 import {
   SEMAFORO,
@@ -14,31 +14,14 @@ import { IconArrowLeft, IconChevronDown, IconPhone, IconWhatsApp } from '../comp
 import { appLink, waShare } from '../lib/links';
 import { CallPediatraButton } from '../components/PediatraModal';
 import { PediatraCta } from '../components/PediatraCta';
-import { sheetsHash } from '../hooks/useHashRoute';
 
 interface Props {
-  ids: SymptomId[];
-  active: SymptomId;
-  onNavigate: (hash: string, opts?: { replace?: boolean }) => void;
+  id: SymptomId;
   onBack: () => void;
 }
 
-export function SheetsScreen({ ids, active, onNavigate, onBack }: Props) {
-  const sheet = SYMPTOMS_BY_ID[active];
-  const tabsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = tabsRef.current?.querySelector<HTMLElement>('[aria-selected="true"]');
-    el?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-  }, [active]);
-
-  const go = (id: SymptomId) => onNavigate(sheetsHash(ids, id), { replace: true });
-
-  const onKey = (e: KeyboardEvent) => {
-    const i = ids.indexOf(active);
-    if (e.key === 'ArrowRight') go(ids[(i + 1) % ids.length]);
-    if (e.key === 'ArrowLeft') go(ids[(i - 1 + ids.length) % ids.length]);
-  };
+export function SheetsScreen({ id, onBack }: Props) {
+  const sheet = SYMPTOMS_BY_ID[id];
 
   return (
     <div className="screen">
@@ -46,47 +29,9 @@ export function SheetsScreen({ ids, active, onNavigate, onBack }: Props) {
         <IconArrowLeft size={20} /> Torna ai sintomi
       </button>
 
-      {ids.length > 1 && (
-        <div className="sheet-tabs" role="tablist" aria-label="Schede aperte" ref={tabsRef} onKeyDown={onKey}>
-          {ids.map((id) => {
-            const s = SYMPTOMS_BY_ID[id];
-            const isActive = id === active;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                id={`tab-${id}`}
-                aria-selected={isActive}
-                aria-controls="sheet-panel"
-                tabIndex={isActive ? 0 : -1}
-                className={`sheet-tab ${isActive ? 'is-active' : ''}`}
-                style={{ '--c': s.color, '--s': s.shadow, '--t': s.tint } as CSSProperties}
-                onClick={() => go(id)}
-              >
-                <SymptomArt id={id} size={26} />
-                {s.title}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      <article
-        key={active}
-        id="sheet-panel"
-        className="sheet"
-        role={ids.length > 1 ? 'tabpanel' : undefined}
-        aria-labelledby={ids.length > 1 ? `tab-${active}` : 'sheet-title'}
-      >
+      <article className="sheet" aria-labelledby="sheet-title">
         <SheetBody sheet={sheet} />
       </article>
-
-      {ids.length > 1 && (
-        <p className="sheet-count">
-          Scheda {ids.indexOf(active) + 1} di {ids.length} · ogni scheda è indipendente
-        </p>
-      )}
     </div>
   );
 }
