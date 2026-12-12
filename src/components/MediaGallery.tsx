@@ -1,14 +1,24 @@
 import { useState } from 'react';
 import type { ClipLocale, FotoLocale, SezioneMedia, VideoYouTube } from '../data/media';
-import { StaticSection } from './ui';
+import { Accordion } from './ui';
+
+/** Es. "3 video" oppure "3 foto, 1 video" */
+function conteggio(sezione: SezioneMedia) {
+  const foto = sezione.items.filter((it) => it.tipo === 'foto').length;
+  const video = sezione.items.filter((it) => it.tipo !== 'foto').length;
+  const parti: string[] = [];
+  if (foto) parti.push(foto + (foto === 1 ? ' foto' : ' foto'));
+  if (video) parti.push(video + ' video');
+  return parti.join(', ');
+}
 
 const mediaUrl = (file: string) => import.meta.env.BASE_URL + 'media/' + file;
 
-/** Sezione sempre visibile con video e foto educative di una scheda */
+/** Video e foto educative di una scheda, dentro una tendina chiusa di default */
 export function MediaGallery({ sezione, accent }: { sezione: SezioneMedia; accent?: string }) {
   return (
     <div className="media-wrap">
-      <StaticSection title={sezione.titolo} emoji="👀" accent={accent}>
+      <Accordion title={sezione.titolo} subtitle={conteggio(sezione)} emoji="👀" accent={accent}>
         <p className="media-note" role="note">
           {sezione.nota}
         </p>
@@ -28,7 +38,7 @@ export function MediaGallery({ sezione, accent }: { sezione: SezioneMedia; accen
             {sezione.link.label} <span aria-hidden="true">↗</span>
           </a>
         )}
-      </StaticSection>
+      </Accordion>
     </div>
   );
 }

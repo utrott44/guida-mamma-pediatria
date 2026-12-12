@@ -3454,3 +3454,92 @@ a.hit {
 .media-wrap {
   scroll-margin-top: 80px;
 }
+
+/* ---------- Tendine chiuse di default: indice compatto della scheda ---------- */
+.acc-hint {
+  margin: 2px 4px -4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.acc__btn {
+  min-height: 56px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.acc__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+.acc__sub {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+.acc__chev {
+  transition: transform 0.2s ease;
+}
+.acc--rosso {
+  border-color: #f0a3a3;
+  box-shadow: 0 4px 0 #f0a3a3;
+}
+.acc--rosso .acc__btn {
+  background: #fff0f0;
+}
+.acc--rosso .acc__title {
+  color: #b42318;
+}
+.acc--rosso .sem__light {
+  --light: #e5383b;
+}
+.acc--arancione {
+  border-color: #f6c98a;
+  box-shadow: 0 4px 0 #f6c98a;
+}
+.acc--arancione .acc__btn {
+  background: #fff5e8;
+}
+.acc--arancione .acc__title {
+  color: #b35c00;
+}
+.acc--arancione .sem__light {
+  --light: #f48c06;
+}
+.acc--verde {
+  border-color: #a9dfbf;
+  box-shadow: 0 4px 0 #a9dfbf;
+}
+.acc--verde .acc__btn {
+  background: #ecfaf1;
+}
+.acc--verde .acc__title {
+  color: #1d7a4c;
+}
+.acc--verde .sem__light {
+  --light: #2bb673;
+}
+.acc--rosso.is-open,
+.acc--arancione.is-open,
+.acc--verde.is-open {
+  border-color: var(--acc);
+  box-shadow: 0 4px 0 var(--acc);
+}
+.acc .sem__light {
+  width: 22px;
+  height: 22px;
+}
+.subito-steps {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+}
+.sheet-112 {
+  margin-top: 4px;
+}
+.guide-acc-list {
+  margin: 12px 0;
+}

@@ -4,12 +4,11 @@ import {
   SEMAFORO,
   SYMPTOMS_BY_ID,
   type Approfondimento,
-  type Contatto,
   type SymptomId,
   type SymptomSheet,
 } from '../data/symptoms';
 import { SymptomArt } from '../components/SymptomArt';
-import { Accordion, Disclaimer, StaticSection } from '../components/ui';
+import { Accordion, Disclaimer } from '../components/ui';
 import { IconArrowLeft, IconChevronDown, IconPhone, IconWhatsApp } from '../components/icons';
 import { appLink, waShare } from '../lib/links';
 import { CallPediatraButton } from '../components/PediatraModal';
@@ -32,7 +31,8 @@ export function SheetsScreen({ id, onBack }: Props) {
       </button>
 
       <article className="sheet" aria-labelledby="sheet-title">
-        <SheetBody sheet={sheet} />
+        {/* key: cambiando scheda tutte le tendine ripartono chiuse */}
+        <SheetBody key={sheet.id} sheet={sheet} />
       </article>
     </div>
   );
@@ -45,11 +45,21 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
     `Informazioni generali, non sostituiscono la visita.\n${appLink(`/schede/${sheet.id}`)}`;
 
   const { rosso, arancione, verde } = sheet.segnali;
-  // ROSSO: tutti i segnali sempre visibili (punti + eventuali altri), mai dentro "Vuoi approfondire?"
+  // ROSSO: tutti i segnali dentro la tendina rossa (punti + eventuali altri), mai dentro "Vuoi approfondire?"
   const rossoTutti = [...rosso.punti, ...rosso.altri];
   const contattoArancione = arancione.usaContatto ? sheet.contatto : undefined;
+  const azioneArancione = arancione.azione ?? SEMAFORO.arancione.action;
 
   if (sheet.sosOnly) return <SosBody sheet={sheet} fonteId={fonteId} />;
+
+  const altriApprofondimenti: Approfondimento[] = [
+    { titolo: 'Altri segnali verdi · di solito si resta a casa', lista: verde.altri },
+    {
+      titolo: 'Come leggere il semaforo',
+      testo:
+        'Il semaforo descrive i segnali, non fa diagnosi: serve solo a orientarti e non sostituisce il parere della pediatra. Basta un solo segnale rosso per chiamare il 112 o andare in Pronto Soccorso. Nel dubbio, chiama.',
+    },
+  ];
 
   return (
     <>
@@ -63,63 +73,103 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
         <SymptomArt id={sheet.id} size={104} className="sheet-hero__art" />
       </header>
 
-
-      {sheet.subito && <Subito titolo={sheet.subito.titolo} passi={sheet.subito.passi} contatto={sheet.contatto} />}
-
       <Disclaimer />
 
+      <p className="acc-hint">Tocca una voce per aprirla.</p>
+
+      {/* Tutte le tendine partono chiuse: si vede subito l'indice compatto della scheda */}
       <div className="acc-list">
-        <Accordion title="Cos’è" emoji="💡" defaultOpen accent={sheet.color}>
+        {/* Primi passi in emergenza (alcune schede): contenuto nella tendina, pulsante 112 sempre visibile sotto */}
+        {sheet.subito && (
+          <Accordion title={sheet.subito.titolo} emoji="🆘" accent="#E5383B" tone="rosso">
+            <ol className="subito-steps">
+              {sheet.subito.passi.map((t, i) => (
+                <li key={i}>{t}</li>
+              ))}
+            </ol>
+            <div className="subito__cta">
+              <a className="btn btn--red btn--block" href="tel:112">
+                <IconPhone /> Chiama 112
+              </a>
+              {sheet.contatto && (
+                <a className="btn btn--teal btn--block" href={`tel:${sheet.contatto.tel}`}>
+                  <IconPhone /> {sheet.contatto.label} {sheet.contatto.numero}
+                </a>
+              )}
+            </div>
+          </Accordion>
+        )}
+
+        <Accordion title="Cos’è" emoji="💡" accent={sheet.color}>
           <QuickPoints items={sheet.cosE.punti} />
           <Approfondisci items={sheet.cosE.approfondisci} />
         </Accordion>
 
-        {/* Sezione NON comprimibile: il semaforo (e soprattutto il rosso) resta sempre visibile */}
-        <StaticSection title="Segnali da non ignorare" emoji="🚦" accent={sheet.color}>
-          <div className="semaforo">
-            <SemaforoBlock tone="rosso" items={rossoTutti}>
-              <a className="btn btn--red btn--sm" href="tel:112">
-                <IconPhone size={18} /> Chiama 112
+        <Accordion
+          title="Rosso"
+          subtitle={SEMAFORO.rosso.action}
+          emoji={<span className="sem__light" />}
+          accent="#E5383B"
+          tone="rosso"
+        >
+          <SemaforoBlock tone="rosso" items={rossoTutti}>
+            <a className="btn btn--red btn--sm" href="tel:112">
+              <IconPhone size={18} /> Chiama 112
+            </a>
+          </SemaforoBlock>
+        </Accordion>
+
+        <Accordion
+          title="Arancione"
+          subtitle={azioneArancione}
+          emoji={<span className="sem__light" />}
+          accent="#F48C06"
+          tone="arancione"
+        >
+          <SemaforoBlock tone="arancione" items={arancione.punti} action={arancione.azione}>
+            {contattoArancione ? (
+              <a className="btn btn--orange btn--sm" href={`tel:${contattoArancione.tel}`}>
+                <IconPhone size={18} /> {contattoArancione.label} {contattoArancione.numero}
               </a>
-            </SemaforoBlock>
-            <SemaforoBlock tone="arancione" items={arancione.punti} action={arancione.azione}>
-              {contattoArancione ? (
-                <a className="btn btn--orange btn--sm" href={`tel:${contattoArancione.tel}`}>
-                  <IconPhone size={18} /> {contattoArancione.label} {contattoArancione.numero}
-                </a>
-              ) : (
-                <CallPediatraButton className="btn btn--orange btn--sm">
-                  <IconPhone size={18} /> Chiama la pediatra
-                </CallPediatraButton>
-              )}
-            </SemaforoBlock>
-            <SemaforoBlock tone="verde" items={verde.punti} />
-          </div>
+            ) : (
+              <CallPediatraButton className="btn btn--orange btn--sm">
+                <IconPhone size={18} /> Chiama la pediatra
+              </CallPediatraButton>
+            )}
+          </SemaforoBlock>
           <Approfondisci
-            items={[
-              {
-                titolo: `Altri segnali arancioni · ${(arancione.azione ?? SEMAFORO.arancione.action).toLowerCase()}`,
-                lista: arancione.altri,
-              },
-              { titolo: 'Altri segnali verdi · di solito si resta a casa', lista: verde.altri },
-              {
-                titolo: 'Come leggere il semaforo',
-                testo:
-                  'Il semaforo descrive i segnali, non fa diagnosi: serve solo a orientarti e non sostituisce il parere della pediatra. Basta un solo segnale rosso per chiamare il 112 o andare in Pronto Soccorso. Nel dubbio, chiama.',
-              },
-            ]}
+            items={[{ titolo: `Altri segnali arancioni · ${azioneArancione.toLowerCase()}`, lista: arancione.altri }]}
           />
-        </StaticSection>
+        </Accordion>
+
+        {(verde.punti.length > 0 || verde.altri.length > 0) && (
+        <Accordion
+          title="Verde"
+          subtitle={SEMAFORO.verde.action}
+          emoji={<span className="sem__light" />}
+          accent="#2BB673"
+          tone="verde"
+        >
+          <SemaforoBlock tone="verde" items={verde.punti} />
+          {verde.punti.length === 0 && verde.altri.length > 0 && (
+            <ul className="quick">
+              {verde.altri.map((t, i) => (
+                <li key={i}>{t}</li>
+              ))}
+            </ul>
+          )}
+        </Accordion>
+        )}
 
         {/* Media educativi (video/foto), solo nelle schede che li prevedono */}
         {MEDIA_SCHEDE[sheet.id] && <MediaGallery sezione={MEDIA_SCHEDE[sheet.id]!} accent={sheet.color} />}
 
-        <Accordion title="Cosa puoi fare a casa" emoji="🏡" defaultOpen accent={sheet.color}>
+        <Accordion title="Cosa puoi fare a casa" emoji="🏡" accent={sheet.color}>
           <QuickPoints items={sheet.aCasa.punti} check />
           <Approfondisci items={sheet.aCasa.approfondisci} />
         </Accordion>
 
-        <Accordion title="Quando richiamare" emoji="📞" defaultOpen accent={sheet.color}>
+        <Accordion title="Quando richiamare" emoji="📞" accent={sheet.color}>
           <QuickPoints items={sheet.richiamare.punti} />
           <div className="btn-stack">
             {contattoArancione && (
@@ -132,6 +182,10 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
             </a>
           </div>
           <Approfondisci items={sheet.richiamare.approfondisci} />
+        </Accordion>
+
+        <Accordion title="Altri segnali e come leggere il semaforo" emoji="🚦" accent={sheet.color}>
+          <ApprofondisciInline items={altriApprofondimenti} />
         </Accordion>
       </div>
 
@@ -149,13 +203,17 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
         </details>
       )}
 
+      {/* Pulsante 112 sempre raggiungibile a 1 tap, anche con le tendine chiuse */}
+      <a className="btn btn--red btn--block btn--lg sheet-112" href="tel:112">
+        <IconPhone /> Chiama 112
+      </a>
+
       <PediatraCta />
     </>
   );
 }
 
-
-/** Schede SOS (soffocamento, intossicazione): solo "Cos’è", "Cosa fare subito" e blocco finale 112 / Pronto Soccorso */
+/** Schede SOS (soffocamento, intossicazione): "Cos’è" e "Cosa fare subito" a tendina chiusa, blocco finale 112 sempre visibile */
 function SosBody({ sheet, fonteId }: { sheet: SymptomSheet; fonteId: string }) {
   return (
     <>
@@ -169,32 +227,27 @@ function SosBody({ sheet, fonteId }: { sheet: SymptomSheet; fonteId: string }) {
         <SymptomArt id={sheet.id} size={104} className="sheet-hero__art" />
       </header>
 
-
       <Disclaimer />
 
+      <p className="acc-hint">Tocca una voce per aprirla.</p>
+
       <div className="acc-list">
-        <Accordion title="Cos’è" emoji="💡" defaultOpen accent={sheet.color}>
+        <Accordion title="Cos’è" emoji="💡" accent={sheet.color}>
           <QuickPoints items={sheet.cosE.punti} />
           <Approfondisci items={sheet.cosE.approfondisci} />
         </Accordion>
-      </div>
 
-      {sheet.subito && (
-        <section className="subito" aria-label="Cosa fare subito">
-          <h3 className="subito__head">
-            <span className="subito__icon" aria-hidden="true">
-              🆘
-            </span>
-            Cosa fare subito
-          </h3>
-          {sheet.subito.titolo !== 'Cosa fare subito' && <p className="subito__sub">{sheet.subito.titolo}</p>}
-          <ol>
-            {sheet.subito.passi.map((t, i) => (
-              <li key={i}>{t}</li>
-            ))}
-          </ol>
-        </section>
-      )}
+        {sheet.subito && (
+          <Accordion title="Cosa fare subito" emoji="🆘" accent="#E5383B" tone="rosso">
+            {sheet.subito.titolo !== 'Cosa fare subito' && <p className="subito__sub">{sheet.subito.titolo}</p>}
+            <ol className="subito-steps">
+              {sheet.subito.passi.map((t, i) => (
+                <li key={i}>{t}</li>
+              ))}
+            </ol>
+          </Accordion>
+        )}
+      </div>
 
       <section className="sos-final" aria-labelledby={fonteId + '-sos'}>
         <h3 id={fonteId + '-sos'}>
@@ -223,35 +276,6 @@ function SosBody({ sheet, fonteId }: { sheet: SymptomSheet; fonteId: string }) {
   );
 }
 
-/** Primi passi in emergenza: blocco statico, sempre visibile in cima alla scheda */
-function Subito({ titolo, passi, contatto }: { titolo: string; passi: string[]; contatto?: Contatto }) {
-  return (
-    <section className="subito" aria-label={titolo}>
-      <h3 className="subito__head">
-        <span className="subito__icon" aria-hidden="true">
-          🆘
-        </span>
-        {titolo}
-      </h3>
-      <ol>
-        {passi.map((t, i) => (
-          <li key={i}>{t}</li>
-        ))}
-      </ol>
-      <div className="subito__cta">
-        <a className="btn btn--red btn--block" href="tel:112">
-          <IconPhone /> Chiama 112
-        </a>
-        {contatto && (
-          <a className="btn btn--teal btn--block" href={`tel:${contatto.tel}`}>
-            <IconPhone /> {contatto.label} {contatto.numero}
-          </a>
-        )}
-      </div>
-    </section>
-  );
-}
-
 /** Prima vista: 2–4 punti cortissimi, grandi e leggibili */
 function QuickPoints({ items, check = false }: { items: string[]; check?: boolean }) {
   return (
@@ -260,6 +284,28 @@ function QuickPoints({ items, check = false }: { items: string[]; check?: boolea
         <li key={i}>{t}</li>
       ))}
     </ul>
+  );
+}
+
+/** Contenuto "altri segnali" mostrato direttamente dentro la sua tendina */
+function ApprofondisciInline({ items }: { items: Approfondimento[] }) {
+  const visible = items.filter((it) => it.testo || (it.lista && it.lista.length));
+  return (
+    <>
+      {visible.map((it, i) => (
+        <div key={i} className="deep__item">
+          <h4>{it.titolo}</h4>
+          {it.testo && <p>{it.testo}</p>}
+          {it.lista && (
+            <ul>
+              {it.lista.map((t, j) => (
+                <li key={j}>{t}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </>
   );
 }
 
@@ -313,13 +359,6 @@ function SemaforoBlock({
   const azione = action ?? s.action;
   return (
     <section className={`sem sem--${tone}`} aria-label={`${s.label}: ${azione}`}>
-      <header className="sem__head">
-        <span className="sem__light" aria-hidden="true" />
-        <div>
-          <strong>{s.label}</strong>
-          <span>{azione}</span>
-        </div>
-      </header>
       <ul>
         {items.map((t, i) => (
           <li key={i}>{t}</li>

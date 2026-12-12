@@ -18,13 +18,19 @@ interface AccordionProps {
   emoji?: ReactNode;
   defaultOpen?: boolean;
   accent?: string;
+  /** Sottotitolo sotto il titolo (es. azione del semaforo) */
+  subtitle?: ReactNode;
+  /** Colore del semaforo: bordo e sfondo riconoscibili anche da chiusa */
+  tone?: 'rosso' | 'arancione' | 'verde';
   children: ReactNode;
 }
-export function Accordion({ title, emoji, defaultOpen = false, accent, children }: AccordionProps) {
+export function Accordion({ title, emoji, defaultOpen = false, accent, subtitle, tone, children }: AccordionProps) {
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
   return (
-    <section className={`acc ${open ? 'is-open' : ''}`} style={accent ? ({ '--acc': accent } as CSSProperties) : undefined}>
+    <section
+      className={`acc ${open ? 'is-open' : ''}${tone ? ` acc--${tone}` : ''}`}
+      style={accent ? ({ '--acc': accent } as CSSProperties) : undefined}>
       <h3 className="acc__h">
         <button
           type="button"
@@ -35,7 +41,10 @@ export function Accordion({ title, emoji, defaultOpen = false, accent, children 
           onClick={() => setOpen((o) => !o)}
         >
           {emoji && <span className="acc__emoji" aria-hidden="true">{emoji}</span>}
-          <span className="acc__title">{title}</span>
+          <span className="acc__title">
+            {title}
+            {subtitle && <span className="acc__sub">{subtitle}</span>}
+          </span>
           <IconChevronDown className="acc__chev" />
         </button>
       </h3>

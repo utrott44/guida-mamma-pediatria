@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { GUIDE_BY_ID, type GuidaId } from '../data/guide';
-import { Disclaimer } from '../components/ui';
+import { Accordion, Disclaimer } from '../components/ui';
 import { IconArrowLeft, IconPhone } from '../components/icons';
 import { CallPediatraButton } from '../components/PediatraModal';
 
@@ -11,7 +11,8 @@ export function GuideScreen({ id, onBack }: { id: GuidaId; onBack: () => void })
       <button type="button" className="back" onClick={onBack}>
         <IconArrowLeft size={20} /> Torna ai sintomi
       </button>
-      <article className="sheet" style={{ '--c': g.color, '--s': g.shadow } as CSSProperties}>
+      {/* key: cambiando guida tutte le tendine ripartono chiuse */}
+      <article key={g.id} className="sheet" style={{ '--c': g.color, '--s': g.shadow } as CSSProperties}>
         <header className="sheet-hero" style={{ '--c': g.color, '--s': g.shadow } as CSSProperties}>
           <span className="tile__dots" aria-hidden="true" />
           <div>
@@ -49,29 +50,30 @@ export function GuideScreen({ id, onBack }: { id: GuidaId; onBack: () => void })
 
         <Disclaimer />
 
-        {g.sezioni.map((sez) => (
-          <section key={sez.titolo} className="guide-sec">
-            <h3>
-              {sez.emoji && <span aria-hidden="true">{sez.emoji} </span>}
-              {sez.titolo}
-            </h3>
-            {sez.lista && (
-              <ul className="guide-list">
-                {sez.lista.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            )}
-            {sez.passi && (
-              <ol className="guide-steps">
-                {sez.passi.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ol>
-            )}
-            {sez.testo && <p>{sez.testo}</p>}
-          </section>
-        ))}
+        <p className="acc-hint">Tocca una voce per aprirla.</p>
+
+        {/* Tutte le sezioni della guida partono chiuse */}
+        <div className="acc-list guide-acc-list">
+          {g.sezioni.map((sez) => (
+            <Accordion key={sez.titolo} title={sez.titolo} emoji={sez.emoji} accent={g.color}>
+              {sez.lista && (
+                <ul className="guide-list">
+                  {sez.lista.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              )}
+              {sez.passi && (
+                <ol className="guide-steps">
+                  {sez.passi.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ol>
+              )}
+              {sez.testo && <p>{sez.testo}</p>}
+            </Accordion>
+          ))}
+        </div>
 
         <div className="btn-stack">
           <CallPediatraButton className="btn btn--coral btn--block" />
