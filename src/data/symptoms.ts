@@ -102,6 +102,10 @@ export const CATEGORIE: { id: CategoriaId; label: string; emoji: string; voci: V
   },
 ];
 
+/** Nota fonti piccola nel footer (una sola volta, in fondo a ogni pagina) */
+export const FOOTER_FONTI =
+  'Fonti: informazioni basate sui principali studi medici e sui protocolli pediatrici dei migliori ospedali italiani. Guida educativa per genitori: non sostituisce il parere del pediatra né il 112.';
+
 /** Trust / fonti (testo richiesto dal proprietario) */
 export const TRUST_TEXT =
   'Informazioni basate sui principali e più aggiornati studi medici e sui protocolli pediatrici dei migliori ospedali italiani, controllate da un team di pediatri. Guida educativa per genitori: non sostituisce il parere del pediatra né il 112.';

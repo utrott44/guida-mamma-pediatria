@@ -82,7 +82,6 @@ export function InfoScreen({ onBack }: { onBack: () => void }) {
       </div>
       <FeedbackBox />
       <ShareCard />
-      <p className="muted center info-foot">{TRUST_TEXT}</p>
     </div>
   );
 }

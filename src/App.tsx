@@ -9,7 +9,7 @@ import { InfoScreen } from './screens/InfoScreen';
 import { GuideScreen } from './screens/GuideScreen';
 import { PediatraModal } from './components/PediatraModal';
 import { sheetsHash, tabOf, useHashRoute, type Tab } from './hooks/useHashRoute';
-import { CATEGORIE, SYMPTOMS, TRUST_TEXT, type CategoriaId, type SymptomId } from './data/symptoms';
+import { CATEGORIE, FOOTER_FONTI, SYMPTOMS, type CategoriaId, type SymptomId } from './data/symptoms';
 
 const CAT_KEY = 'bimbio.categoria.v1';
 
@@ -82,7 +82,7 @@ export default function App() {
         {route.name === 'guida' && <GuideScreen id={route.id} onBack={() => goTab('sintomi')} />}
       </main>
       <footer className="app-foot">
-        <p>{TRUST_TEXT}</p>
+        <p>{FOOTER_FONTI}</p>
       </footer>
       <BottomNav active={tabOf(route)} onSelect={goTab} />
       <PediatraModal />

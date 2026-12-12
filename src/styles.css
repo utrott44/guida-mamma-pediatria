@@ -3277,3 +3277,42 @@ a.hit {
   font-weight: 800;
   color: var(--ink-2);
 }
+
+/* ---------------- Fonti compatte (details richiudibile in fondo a schede e guide) ---------------- */
+.fonte--compact {
+  display: block;
+  margin-top: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+.fonte--compact summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+}
+.fonte--compact summary::-webkit-details-marker {
+  display: none;
+}
+.fonte--compact summary::after {
+  content: '+';
+  margin-left: auto;
+  font-weight: 800;
+}
+.fonte--compact[open] summary::after {
+  content: '\2212';
+}
+.fonte--compact ul {
+  margin-top: 6px;
+  padding-left: 16px;
+}

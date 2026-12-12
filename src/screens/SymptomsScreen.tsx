@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { CATEGORIE, NOTA_FONTI, SYMPTOMS_BY_ID, TRUST_TEXT, searchSymptoms, type CategoriaId, type SymptomId, type Voce } from '../data/symptoms';
+import { CATEGORIE, SYMPTOMS_BY_ID, searchSymptoms, type CategoriaId, type SymptomId, type Voce } from '../data/symptoms';
 import { GUIDE_BY_ID } from '../data/guide';
 import { ShareCard } from '../components/ShareCard';
 import { PediatraCta } from '../components/PediatraCta';
 import { SymptomArt } from '../components/SymptomArt';
-import { Disclaimer } from '../components/ui';
 import { IconArrowRight, IconCheck, IconClose, IconNavLatte, IconSearch } from '../components/icons';
 
 const EXAMPLES = ['scotta', 'tosse', 'puntini', 'vomito', 'botta in testa', 'distanziatore'];
@@ -162,19 +161,6 @@ export function SymptomsScreen({ selected, onToggle, onClear, onOpen, onGo, cat,
           </li>
         ))}
       </ul>
-
-      <p className="fonti-note" role="note">
-        <span className="fonti-note__icon" aria-hidden="true">
-          🏥
-        </span>
-        <span>
-          <strong>Fonti.</strong> {TRUST_TEXT}
-          <br />
-          {NOTA_FONTI}
-        </span>
-      </p>
-
-      <Disclaimer />
 
       {/* Widget rapidi */}
       <div className="widgets">

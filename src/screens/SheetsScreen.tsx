@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { config } from '../config';
 import {
-  NOTA_FONTI,
   SEMAFORO,
   SYMPTOMS_BY_ID,
   type Approfondimento,
@@ -117,18 +116,6 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
         <SymptomArt id={sheet.id} size={104} className="sheet-hero__art" />
       </header>
 
-      {sheet.fonte && (
-        <button
-          type="button"
-          className="fonte-badge"
-          onClick={() => document.getElementById(fonteId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-        >
-          <span aria-hidden="true">🏥</span>
-          <span>
-            Fonte: <b>Protocolli pediatrici dei migliori ospedali italiani</b>
-          </span>
-        </button>
-      )}
 
       {sheet.subito && <Subito titolo={sheet.subito.titolo} passi={sheet.subito.passi} contatto={sheet.contatto} />}
 
@@ -199,18 +186,17 @@ function SheetBody({ sheet }: { sheet: SymptomSheet }) {
       </div>
 
       {sheet.fonte && (
-        <section className="fonte" id={fonteId} aria-labelledby={`${fonteId}-t`}>
-          <h3 id={`${fonteId}-t`}>
+        <details className="fonte fonte--compact" id={fonteId}>
+          <summary>
             <span aria-hidden="true">📚</span> Fonti di questa scheda
-          </h3>
-          <p>{NOTA_FONTI}</p>
+          </summary>
           <ul>
             {sheet.fonte.protocolli.map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>
           {sheet.fonte.nota && <p className="fonte__nota">{sheet.fonte.nota}</p>}
-        </section>
+        </details>
       )}
 
       <PediatraCta />
@@ -233,18 +219,6 @@ function SosBody({ sheet, fonteId }: { sheet: SymptomSheet; fonteId: string }) {
         <SymptomArt id={sheet.id} size={104} className="sheet-hero__art" />
       </header>
 
-      {sheet.fonte && (
-        <button
-          type="button"
-          className="fonte-badge"
-          onClick={() => document.getElementById(fonteId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-        >
-          <span aria-hidden="true">🏥</span>
-          <span>
-            Fonte: <b>Protocolli pediatrici dei migliori ospedali italiani</b>
-          </span>
-        </button>
-      )}
 
       <Disclaimer />
 
@@ -283,18 +257,17 @@ function SosBody({ sheet, fonteId }: { sheet: SymptomSheet; fonteId: string }) {
       </section>
 
       {sheet.fonte && (
-        <section className="fonte" id={fonteId} aria-labelledby={fonteId + '-t'}>
-          <h3 id={fonteId + '-t'}>
+        <details className="fonte fonte--compact" id={fonteId}>
+          <summary>
             <span aria-hidden="true">📚</span> Fonti di questa scheda
-          </h3>
-          <p>{NOTA_FONTI}</p>
+          </summary>
           <ul>
             {sheet.fonte.protocolli.map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>
           {sheet.fonte.nota && <p className="fonte__nota">{sheet.fonte.nota}</p>}
-        </section>
+        </details>
       )}
     </>
   );

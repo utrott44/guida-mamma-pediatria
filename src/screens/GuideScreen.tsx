@@ -3,7 +3,6 @@ import { GUIDE_BY_ID, type GuidaId } from '../data/guide';
 import { Disclaimer } from '../components/ui';
 import { IconArrowLeft, IconPhone } from '../components/icons';
 import { CallPediatraButton } from '../components/PediatraModal';
-import { NOTA_FONTI } from '../data/symptoms';
 
 export function GuideScreen({ id, onBack }: { id: GuidaId; onBack: () => void }) {
   const g = GUIDE_BY_ID[id];
@@ -78,17 +77,16 @@ export function GuideScreen({ id, onBack }: { id: GuidaId; onBack: () => void })
           <CallPediatraButton className="btn btn--coral btn--block" />
         </div>
 
-        <section className="fonte" aria-label="Fonti">
-          <h3>
-            <span aria-hidden="true">📚</span> Fonte
-          </h3>
-          <p>{NOTA_FONTI}</p>
+        <details className="fonte fonte--compact">
+          <summary>
+            <span aria-hidden="true">📚</span> Fonti di questa guida
+          </summary>
           <ul>
             {g.fonti.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
-        </section>
+        </details>
       </article>
     </div>
   );
